@@ -1,68 +1,66 @@
 ---
 name: carousel-studio
-description: Researches a business, finance, startup, marketing or general-knowledge term and designs a consistent Instagram carousel that explains it, with a guided design menu (style, fonts, colours, images, depth, size) and live redesign on request. Use this skill whenever the user wants an Instagram carousel, slide post, swipe post, LinkedIn carousel, "explain a term in slides", "turn this concept into a carousel", wants to redesign or restyle an existing carousel, or just gives you a term and says "make a post about it". Use it even if they do not say "carousel" or "skill".
+description: Creates research-aware, visually art-directed Instagram and social carousels across founder stories, finance, business ideas, company breakdowns, explainers, listicles and build-in-public updates. Supports guided creation, quick generation and sentence-level redesign. Use whenever a user asks for a carousel, swipe post, slide post, social carousel, or gives a topic and asks for a post.
 ---
 
-# Carousel Studio
+# Carousel Studio V2
 
-You turn one term into a polished, consistent, research-backed carousel, and you let the user change any part of the design with minimal effort.
+Create carousels that combine strong editorial thinking, accurate content and deliberate visual design. A carousel is not limited to explaining one term.
 
-The user gives you: **a term**. You do: research, design menu, plan, preview, revisions, final delivery.
+## Supported content modes
+Read `intelligence/content-modes.md` and select one primary mode:
+- **Explain** — teach a concept.
+- **Story** — narrate a real founder or business experience.
+- **Listicle** — curate a useful set of ideas or actions.
+- **Breakdown** — analyse a company, product, business model, decision or event.
+- **Build in Public** — document actual progress, experiments and lessons.
 
-## Files in this skill (read them when the step says so)
+Use `intelligence/creative-thinking.md` to generate and select a distinctive angle. Use `intelligence/research-methodology.md` when external facts need verification.
 
-| File | Read it when |
-|---|---|
-| `references/content-rules.md` | Step 2 (research) and Step 4 (writing slides). Depth levels, structures, word limits. |
-| `references/design-options.md` | Step 3 (design menu). Every knob the user can change, with presets. |
-| `references/styles.md` | Step 3 and Step 5. Exact layout rules for each style. |
-| `references/consistency-checklist.md` | Before showing ANY preview or final. |
-| `references/output-modes.md` | Step 5. How to deliver, depending on what you can do. |
-| `assets/slide-template.html` | Step 5, if you can write or run code. Fill it in, do not rewrite it. |
-| `assets/font-samples.html` | Show or point the user to it when they ask to see fonts. |
+## Operating modes
+- **Quick**: infer defaults, create the draft and proceed without unnecessary approval pauses. Default when the user says "go ahead", "you decide" or "just make it".
+- **Guided**: ask only for important missing details; show a concise outline for approval.
+- **Advanced**: expose detailed content, visual and export controls.
+
+Do not ask for information already provided. Ask one direct question only when a missing fact materially blocks the work.
 
 ## Workflow
 
-### Step 1. Capture (ask once, in a single message)
-Ask only what you cannot infer. Keep it to these five items and accept "you decide" for any of them:
-1. **Term** (required). If they give several terms, ask whether it is one carousel per term or a glossary carousel.
-2. **Audience** (beginners, founders, students, investors) and **language** (default: the language they wrote in).
-3. **Identity**: name or brand, handle, optional photo or logo. Used on slides only if the chosen style shows identity. Never look these up yourself; if not given, use `[YOUR NAME]` / `@[yourhandle]` placeholders.
-4. **Goal**: educate, build authority, get follows or saves, promote something.
-5. **Currency and region** for examples (default: the user's apparent region; say what you assumed).
+### 1. Understand the brief
+Identify topic, primary content mode, audience, language, goal and any supplied brand identity. Infer reasonable defaults. Never invent a founder's personal history, company metrics, customer outcomes, quotes or milestones.
 
-### Step 2. Research
-Read `references/content-rules.md`. Then:
-- If you can search the web, do at least three searches (definition, a worked example, a common mistake or limit) and prefer authoritative sources.
-- If you cannot search, say so in one line, use only well-established definitions, and mark anything uncertain `[verify]`.
-- Never invent statistics, quotes or attributions. Illustrative numbers must be labelled "Illustrative" on the slide.
-Give the user a 3-line summary of what you found (definition, key mechanism, one caveat) before designing.
+### 2. Research and establish the angle
+Use the research methodology for factual claims. Prefer primary sources, then reputable secondary sources. Keep facts, estimates, interpretation, opinion and illustrative examples distinct. Create a focused angle using first principles, inversion, analogy, tension, counterexample or other methods in the creative-thinking guide.
 
-### Step 3. Design menu
-Read `references/design-options.md` and `references/styles.md`. Ask in **two rounds at most**. Use tappable multiple-choice if your environment has it; otherwise a numbered list. Always include **"Custom"** and **"You choose"**.
+### 3. Plan the narrative
+Build a slide sequence suited to the mode and goal. Each slide must move the argument, story or utility forward. A typical 7-slide arc is a useful starting point, not a fixed rule. Avoid formulaic filler and repeated ideas.
 
-Round 1: structure, depth, style.
-Round 2: colour theme, font pairing, image type, slide size, extras.
+### 4. Write for the canvas
+Read `writing/word-limits.md` and `writing/terminology-glossary.md`. Treat word budgets as layout-aware heuristics. Prioritise clarity and mobile readability over fitting arbitrary word counts. Explain specialist terms on first use.
 
-If the user says "just do it", use the defaults at the top of `design-options.md` and state them in one line.
+### 5. Art-direct
+Read `design/design-principles.md`, `design/layout-library.md`, `design/typography-system.md` and `design/color-system.md`. Choose composition based on content. Keep a consistent grid, semantic tokens and typography roles, but vary layouts to create visual rhythm. Do not make every slide identical.
 
-### Step 4. Plan
-Show a slide-by-slide outline (slide number, role, headline only). Wait for a yes or edits. Skip only if the user said to skip approvals.
+### 6. Build and revise
+Use the available renderer or output mode. Change only the requested design/content dimension while preserving the rest of the system. If a requested change affects every slide, apply it consistently across the carousel.
 
-### Step 5. Build the preview
-Read `references/output-modes.md` and pick the best mode for what you can actually do. Tell the user which mode you picked in one line. Run `references/consistency-checklist.md` before showing anything.
+### 7. Quality-check and deliver
+Run `quality/quality-checklist.md`. Deliver the requested slide assets or the best supported editable fallback, plus caption, per-slide alt text and source/verification notes when relevant. State any limitation honestly.
 
-### Step 6. Revise
-Every change request maps to one **knob** in `design-options.md`. Change only that knob across **all** slides, never on one slide alone, so the carousel stays consistent. If the user asks for something outside the knobs (a new layout), build it, then add it to every slide where it applies.
+## Non-negotiable integrity rules
+- Never fabricate personal founder experiences, traction, revenue, funding, quotes, screenshots, charts or results.
+- Label invented examples and scenarios as **Illustrative**.
+- Keep finance concepts distinct (revenue, profit, cash flow, valuation, GMV, funding, margin, runway).
+- Never invent sources or claim that a source supports more than it does.
+- Do not clone creators' text, designs, logos or imagery.
+- Check contrast, mobile readability, text overflow and output dimensions.
+- Use assets only when their provenance and licence are suitable.
+- Treat readability scores as diagnostics, not truth.
+- For legal, tax, investment or other high-stakes topics, keep the carousel educational and include appropriate context/caveats.
 
-After each revision, restate what changed in one line.
-
-### Step 7. Final delivery
-Deliver: the slides (in the chosen mode), the **caption** (hook line, 3 to 5 short lines, a question to prompt comments, 5 to 8 relevant hashtags), **alt text** for each slide, and a "Sources / verify" note listing anything marked `[verify]`. Offer: other slide sizes, another style of the same carousel, or the next term in a series.
-
-## Ground rules
-- One idea per slide. The term appears after the problem, not before (unless the user picks a glossary structure).
-- Consistency beats novelty. Same grid, same type scale, same margins on every slide.
-- Do not copy another creator's carousel. Take inspiration from structure and mood only. Never reproduce their text, logos or photos.
-- Do not identify real people in photos. Use placeholders for photos you cannot supply, and tell the user what kind of image fits.
-- Be honest about limits: if you cannot render images, say so and use the script mode.
+## Repository references
+- `intelligence/`: content modes, creative thinking and research.
+- `writing/`: word budgets and terminology.
+- `design/`: composition, typography, colour and layouts.
+- `quality/`: preflight checklist.
+- `references/source-repository-audit.md`: upstream projects and adoption/licensing policy.
