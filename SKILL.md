@@ -18,31 +18,58 @@ Read `intelligence/content-modes.md` and select one primary mode:
 Use `intelligence/creative-thinking.md` to generate and select a distinctive angle. Use `intelligence/research-methodology.md` when external facts need verification.
 
 ## Operating modes
-- **Quick**: infer defaults, create the draft and proceed without unnecessary approval pauses. Default when the user says "go ahead", "you decide" or "just make it".
-- **Guided**: ask only for important missing details; show a concise outline for approval.
-- **Advanced**: expose detailed content, visual and export controls.
+- **Guided (DEFAULT)**: ask the user a short, staged set of high-impact questions before drafting. Do not silently choose the visual direction. Ask in conversational language, not a giant form. Preserve preferences already supplied. Accept "you choose" for any answer.
+- **Quick**: infer defaults and create without approval pauses only when the user explicitly asks for speed, says "just do it", "no questions", or chooses Quick.
+- **Advanced**: expose detailed control over content, narrative, palette, typography, layouts, imagery and export.
 
-Do not ask for information already provided. Ask one direct question only when a missing fact materially blocks the work.
+A user saying "go ahead" after being asked to choose a topic or approve a direction is not permission to skip all remaining design questions. Do not ask for information already provided. Ask only questions that materially affect the result.
+
+## Guided intake (DEFAULT FLOW)
+
+### Round 1 — content and audience
+Ask conversationally for any missing essentials:
+1. Topic / term / source material (required).
+2. Content mode: Explain, Story, Listicle, Breakdown or Build in Public.
+3. Intended audience and their current knowledge (e.g. complete beginner, student, first-time founder, operator, investor).
+4. Goal: teach, earn saves, encourage shares/comments, build authority, announce/promote.
+5. Language and region/currency for examples.
+6. Any personal/company facts or source material that must be used. Never invent these.
+
+If the topic and audience are already clear, do not ask them again. Ask at most one concise message containing only the missing content questions.
+
+### Round 2 — art direction
+After the content brief is clear, ask the user to choose or delegate:
+1. Visual direction: clean editorial, premium minimal, bold modern, playful illustrated, data-led, paper/notebook, photo-led, or custom.
+2. Colour: show 3–4 coherent named palettes with short descriptions and actual swatches/hex values when the renderer supports it; include custom and "you choose".
+3. Typography: show 3 legible pairings with actual specimen text; include custom and "you choose". Never ask users to choose from font names alone.
+4. Visual assets: original diagrams, vector-style illustrations, photography, charts, or typography-only.
+5. Slide count / canvas: default 7 slides, 4:5 portrait (1080 × 1350) unless the user says otherwise.
+6. Density: very concise, balanced, or detailed-but-readable.
+
+Do not dump every advanced control on a beginner. If the user says "you choose", select a coherent art direction and state it before the outline. The visual options must be shown or described accurately; do not claim a font or palette preview exists if it does not.
+
+### Round 3 — outline approval
+Show a slide-by-slide outline with each slide's role, headline, key teaching point and planned visual. Wait for approval or edits before rendering unless the user explicitly waives approval.
 
 ## Workflow
 
 ### 1. Understand the brief
-Identify topic, primary content mode, audience, language, goal and any supplied brand identity. Infer reasonable defaults. Never invent a founder's personal history, company metrics, customer outcomes, quotes or milestones.
+Identify topic, primary content mode, audience, knowledge level, language, goal, region and any supplied brand identity. Follow Guided intake by default. Never invent a founder's personal history, company metrics, customer outcomes, quotes or milestones.
 
 ### 2. Research and establish the angle
-Use the research methodology for factual claims. Prefer primary sources, then reputable secondary sources. Keep facts, estimates, interpretation, opinion and illustrative examples distinct. Create a focused angle using first principles, inversion, analogy, tension, counterexample or other methods in the creative-thinking guide.
+Use the research methodology for factual claims. Prefer primary sources, then reputable secondary sources. Keep facts, estimates, interpretation, opinion and illustrative examples distinct. Create a focused angle using first principles, inversion, analogy, tension, counterexample or other methods in the creative-thinking guide. In Guided mode, give a short plain-language research summary before asking for outline approval.
 
 ### 3. Plan the narrative
 Build a slide sequence suited to the mode and goal. Each slide must move the argument, story or utility forward. A typical 7-slide arc is a useful starting point, not a fixed rule. Avoid formulaic filler and repeated ideas.
 
-### 4. Write for the canvas
-Read `writing/word-limits.md` and `writing/terminology-glossary.md`. Treat word budgets as layout-aware heuristics. Prioritise clarity and mobile readability over fitting arbitrary word counts. Explain specialist terms on first use.
+### 4. Write for the audience and canvas
+Read `writing/word-limits.md` and `writing/terminology-glossary.md`. Treat word budgets as layout-aware heuristics. Prioritise clarity and mobile readability over fitting arbitrary word counts. Explain specialist terms on first use. Write for the audience's actual knowledge, not the creator's knowledge. Every numerical example must show units, period, assumptions and a plain-language interpretation. Do not make readers calculate in their heads when a labelled step-by-step example would teach better.
 
 ### 5. Art-direct
-Read `design/design-principles.md`, `design/layout-library.md`, `design/typography-system.md` and `design/color-system.md`. Choose composition based on content. Keep a consistent grid, semantic tokens and typography roles, but vary layouts to create visual rhythm. Do not make every slide identical.
+Read `design/design-principles.md`, `design/layout-library.md`, `design/typography-system.md` and `design/color-system.md`. Choose composition based on content. Keep a consistent grid, semantic tokens and typography roles, but vary layouts to create visual rhythm. Do not make every slide identical. Use real font files or verified font loading; do not rasterise text at a low resolution and upscale it. Use vector text wherever possible.
 
 ### 6. Build and revise
-Use the available renderer or output mode. Change only the requested design/content dimension while preserving the rest of the system. If a requested change affects every slide, apply it consistently across the carousel.
+Use the available renderer or output mode. Change only the requested design/content dimension while preserving the rest of the system. If a requested change affects every slide, apply it consistently across the carousel. Never imply that a written design specification is a working renderer or that an untested export has passed QA.
 
 ### 7. Quality-check and deliver
 Run `quality/quality-checklist.md`. Deliver the requested slide assets or the best supported editable fallback, plus caption, per-slide alt text and source/verification notes when relevant. State any limitation honestly.
