@@ -1,57 +1,95 @@
-# Carousel Studio
+# Carousel Studio V2
 
-Give an AI model one term. It researches it, asks you a few design questions, and builds a consistent Instagram carousel you can restyle with a sentence.
+**An AI art director and editorial engine for high-quality social carousels.**
 
-## What you get
-- A guided design menu: structure, depth, style, colours, fonts, images, size, extras
-- Six styles: Monochrome, Profile post, Editorial photo, Paper, Mind-map, Custom
-- 9 colour themes, 10 font pairings (with a visual sample page), custom hex codes and any Google font
-- Live redesign: "make the background cream", "use a bolder font", "add my photo"
-- Research-backed content with word limits, a consistency checklist, caption and alt text
-- Works at any ability level: finished slides if the model can build them, a Canva or Figma script if it can't
+Carousel Studio creates more than glossary posts. It supports founder stories, founder updates, founder finance, business ideas, company breakdowns, explainers, listicles and build-in-public updates.
 
-## Repo layout
-```
-carousel-studio/
-├── SKILL.md                      main instructions (the model reads this first)
-├── README.md                     this file
-├── references/
-│   ├── content-rules.md          research, structures, depth levels, word limits
-│   ├── design-options.md         every design knob, themes, fonts, images, sizes
-│   ├── styles.md                 exact layout of each style
-│   ├── consistency-checklist.md  quality check before any preview
-│   └── output-modes.md           how to deliver, by model ability
-└── assets/
-    ├── slide-template.html       working template, design knobs as CSS variables
-    └── font-samples.html         opens in a browser to preview every font pairing
-```
+## What it does
+- Selects the right content mode and narrative structure.
+- Develops a strong angle using structured creative-thinking methods.
+- Researches factual claims and distinguishes facts, estimates, interpretation and opinion.
+- Writes for mobile-first 4:5 slides with layout-aware word budgets.
+- Uses a reusable design system for typography, colour, spacing and layout.
+- Varies slide compositions while keeping a coherent visual identity.
+- Checks factual integrity, readability, contrast, overflow and export quality.
+- Produces captions, per-slide alt text and source notes where relevant.
 
-## How to use it
+## Content modes
+| Mode | Best for |
+|---|---|
+| Explain | Concepts, business and finance terminology |
+| Story | Founder journeys and lessons from real experience |
+| Listicle | Curated ideas, tools, mistakes and practical steps |
+| Breakdown | Companies, products, business models and decisions |
+| Build in Public | Experiments, progress, metrics and honest updates |
 
-### Claude (claude.ai)
-Zip the `carousel-studio` folder and upload it in Settings, under Capabilities / Skills. Then type: `Make a carousel on "Moat"`.
+## Quick start
+Give the skill a topic and a goal. Example:
 
-### Claude Code
-Copy the folder to `~/.claude/skills/carousel-studio/` (or `.claude/skills/` in a project). Then ask for a carousel.
-
-### Any other model that can read links
-Paste this, with your repo link:
-
-```
-Read SKILL.md in this repo: [REPO LINK]. Follow it exactly. Read the files in references/ and assets/ when SKILL.md tells you to. My term is: [TERM]
+```text
+Create a 7-slide Instagram carousel about founder runway.
+Audience: first-time founders.
+Goal: saves and shares.
+Use Quick mode. Make it practical, visually editorial and easy to understand.
 ```
 
-If the model cannot open the link, open the raw `SKILL.md` and paste it in, then upload or paste the other files when it asks for them.
+Other examples:
+- "Turn my launch story into a founder-story carousel. Use only the facts I provide."
+- "Create a breakdown of how a subscription business makes money."
+- "Give me 7 business ideas for college students, with realistic constraints."
+- "Make a founder finance carousel explaining burn rate versus runway."
 
-### Models with no file access
-Paste `SKILL.md`, then paste `references/content-rules.md`, `design-options.md` and `output-modes.md` into the chat. You will get the slide script (Mode C), which you can build in Canva or Figma.
+## Operating modes
+- **Quick** — infer sensible defaults and create without unnecessary pauses.
+- **Guided** — ask only essential questions and approve a short outline.
+- **Advanced** — expose detailed creative and design controls.
 
-## Tips
-- Say "you choose" to any question to get a sensible default.
-- To see fonts, open `assets/font-samples.html` in your browser, then tell the model the number.
-- Change one thing at a time, and the model applies it to every slide.
+## Repository map
+```
+SKILL.md
+intelligence/
+  content-modes.md
+  creative-thinking.md
+  research-methodology.md
+writing/
+  word-limits.md
+  terminology-glossary.md
+design/
+  design-principles.md
+  layout-library.md
+  typography-system.md
+  color-system.md
+quality/
+  quality-checklist.md
+references/
+  source-repository-audit.md
+```
 
-## Notes
-- Not copying: this skill takes inspiration from layout and mood only. Do not reuse other creators' text, logos or photos.
-- Fonts load from Google Fonts, so previews need an internet connection.
-- Tested only by the author's own preview build, not yet across many models. If a model skips a step, tell it: "Follow SKILL.md step by step."
+## Design philosophy
+1. Content determines the composition.
+2. Consistency comes from a shared grid and tokens—not identical slide layouts.
+3. A strong hook must be specific and honest.
+4. Word limits are layout-aware heuristics, not arbitrary laws.
+5. Accessibility and phone readability are part of visual quality.
+6. Visual novelty must never come at the cost of factual integrity.
+
+## Research and upstream inspiration
+See [the source repository audit](references/source-repository-audit.md) for the projects studied, what we borrow conceptually, licence notes and adoption rules. We do not blindly import third-party code or assets.
+
+Current reference projects include:
+- [Primer Primitives](https://github.com/primer/primitives) for semantic design tokens.
+- [Adobe Leonardo](https://github.com/adobe/leonardo) for adaptive palette and contrast thinking.
+- [Google Fonts](https://github.com/google/fonts) for font discovery; individual font licences must be checked.
+- [Vale](https://github.com/errata-ai/vale) for configurable prose linting.
+- [textstat](https://github.com/textstat/textstat) for optional readability diagnostics.
+- [Penpot](https://github.com/penpot/penpot) for open design-system and design-to-code workflows.
+- [Excalidraw](https://github.com/excalidraw/excalidraw) for diagramming concepts and export patterns.
+
+## Important limitations
+- A source audit is not the same as integrating or testing those projects as dependencies.
+- Word budgets and layout patterns are starting heuristics; final output must be visually checked.
+- Font availability, licensing and language glyph coverage must be checked per family.
+- The skill should never invent user-specific founder facts or business metrics.
+
+## Contributing
+Keep guidance modular. Add new content modes, layouts and typography presets as separate reference files. Record upstream sources and licences before importing code or assets. Run the quality checklist whenever the skill or design system changes.
