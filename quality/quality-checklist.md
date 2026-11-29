@@ -74,3 +74,13 @@ Run before every preview and final export. A checklist item is not a pass merely
 - [ ] Sources / verification note included where claims need support.
 - [ ] User identity placeholders are clearly marked for replacement.
 - [ ] Report exactly what was and was not tested; never claim a visual QA pass without inspecting the exports.
+
+## SVG and asset checks
+- [ ] Vector graphics are SVG/HTML where appropriate, not low-resolution raster substitutes.
+- [ ] SVG has a viewBox and scales cleanly at target dimensions.
+- [ ] SVG is sanitized: no script, event handlers, unsafe external links or embedded active content.
+- [ ] Essential labels remain live text or accessible SVG text.
+- [ ] Decorative SVGs are marked as decorative; meaningful graphics have suitable accessible descriptions.
+- [ ] SVG strokes, fills and colours use the deck's design tokens.
+- [ ] Raster photos are genuinely needed, high-resolution and sourced/licensed appropriately.
+- [ ] Every SVG is inspected in the same Chromium renderer used for export.
