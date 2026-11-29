@@ -15,7 +15,7 @@ Read `intelligence/content-modes.md` and select one primary mode:
 - **Breakdown** — analyse a company, product, business model, decision or event.
 - **Build in Public** — document actual progress, experiments and lessons.
 
-Use `intelligence/creative-thinking.md` to generate and select a distinctive angle. Use `intelligence/research-methodology.md` when external facts need verification.
+Use `intelligence/creative-thinking.md` to generate and select a distinctive angle. Use `intelligence/research-methodology.md` when external facts need verification. For rendering architecture and quality gates, read `references/rendering-engine-research.md`.
 
 ## Operating modes
 - **Guided (DEFAULT)**: ask the user a short, staged set of high-impact questions before drafting. Do not silently choose the visual direction. Ask in conversational language, not a giant form. Preserve preferences already supplied. Accept "you choose" for any answer.
@@ -26,6 +26,13 @@ A user saying "go ahead" after being asked to choose a topic or approve a direct
 
 ## Guided intake (DEFAULT FLOW)
 
+### Required north-star question
+For every new carousel brief, ask this question before writing the slides, unless the user has already clearly answered it:
+
+**"What is the one thing you want someone to understand, feel, or do after swiping through this carousel?"**
+
+This is a required brief field called `northStarOutcome`. Record the answer in the carousel brief and use it to determine the hook, narrative arc, visual metaphors and final CTA. If the user says "you choose", infer a sensible outcome and state the assumption. Never block a Quick-mode request just to repeat an outcome already obvious from the prompt.
+
 ### Round 1 — content and audience
 Ask conversationally for any missing essentials:
 1. Topic / term / source material (required).
@@ -35,7 +42,7 @@ Ask conversationally for any missing essentials:
 5. Language and region/currency for examples.
 6. Any personal/company facts or source material that must be used. Never invent these.
 
-If the topic and audience are already clear, do not ask them again. Ask at most one concise message containing only the missing content questions.
+If the topic and audience are already clear, do not ask them again. Ask at most one concise message containing only the missing content questions. The north-star outcome question is mandatory only when the outcome is not already explicit.
 
 ### Round 2 — art direction
 After the content brief is clear, ask the user to choose or delegate:
@@ -54,13 +61,13 @@ Show a slide-by-slide outline with each slide's role, headline, key teaching poi
 ## Workflow
 
 ### 1. Understand the brief
-Identify topic, primary content mode, audience, knowledge level, language, goal, region and any supplied brand identity. Follow Guided intake by default. Never invent a founder's personal history, company metrics, customer outcomes, quotes or milestones.
+Identify topic, primary content mode, audience, knowledge level, north-star outcome, language, goal, region and any supplied brand identity. Follow Guided intake by default. Never invent a founder's personal history, company metrics, customer outcomes, quotes or milestones.
 
 ### 2. Research and establish the angle
 Use the research methodology for factual claims. Prefer primary sources, then reputable secondary sources. Keep facts, estimates, interpretation, opinion and illustrative examples distinct. Create a focused angle using first principles, inversion, analogy, tension, counterexample or other methods in the creative-thinking guide. In Guided mode, give a short plain-language research summary before asking for outline approval.
 
 ### 3. Plan the narrative
-Build a slide sequence suited to the mode and goal. Each slide must move the argument, story or utility forward. A typical 7-slide arc is a useful starting point, not a fixed rule. Avoid formulaic filler and repeated ideas.
+Build a slide sequence suited to the mode and goal. Each slide must move the argument, story or utility forward. A typical 7-slide arc is a useful starting point, not a fixed rule. Avoid formulaic filler and repeated ideas. The last slide must fulfil the north-star outcome, not introduce an unrelated CTA.
 
 ### 4. Write for the audience and canvas
 Read `writing/word-limits.md` and `writing/terminology-glossary.md`. Treat word budgets as layout-aware heuristics. Prioritise clarity and mobile readability over fitting arbitrary word counts. Explain specialist terms on first use. Write for the audience's actual knowledge, not the creator's knowledge. Every numerical example must show units, period, assumptions and a plain-language interpretation. Do not make readers calculate in their heads when a labelled step-by-step example would teach better.
@@ -72,7 +79,7 @@ Read `design/design-principles.md`, `design/layout-library.md`, `design/typograp
 Use the available renderer or output mode. Change only the requested design/content dimension while preserving the rest of the system. If a requested change affects every slide, apply it consistently across the carousel. Never imply that a written design specification is a working renderer or that an untested export has passed QA.
 
 ### 7. Quality-check and deliver
-Run `quality/quality-checklist.md`. Deliver the requested slide assets or the best supported editable fallback, plus caption, per-slide alt text and source/verification notes when relevant. State any limitation honestly.
+Run `quality/quality-checklist.md`. If PNG export is available, follow the render contract and quality gates in `references/rendering-engine-research.md`. Deliver the requested slide assets or the best supported editable fallback, plus caption, per-slide alt text and source/verification notes when relevant. State any limitation honestly.
 
 ## Non-negotiable integrity rules
 - Never fabricate personal founder experiences, traction, revenue, funding, quotes, screenshots, charts or results.
@@ -91,3 +98,4 @@ Run `quality/quality-checklist.md`. Deliver the requested slide assets or the be
 - `design/`: composition, typography, colour and layouts.
 - `quality/`: preflight checklist.
 - `references/source-repository-audit.md`: upstream projects and adoption/licensing policy.
+- `references/rendering-engine-research.md`: carousel editors, rendering engines, editor engines, recommended architecture, export gates and founder-first example.
