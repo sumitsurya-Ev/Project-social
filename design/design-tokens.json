@@ -1,0 +1,56 @@
+{
+  "meta": {
+    "name": "Carousel Studio",
+    "version": "2.0.0",
+    "canvas": { "width": 1080, "height": 1350, "ratio": "4:5" },
+    "note": "Starter tokens. Validate every palette and type size in the actual renderer before release."
+  },
+  "spacing": {
+    "safeMargin": 84,
+    "gridColumns": 12,
+    "gutter": 24,
+    "space": { "xs": 8, "sm": 16, "md": 24, "lg": 40, "xl": 64, "2xl": 96 }
+  },
+  "type": {
+    "families": { "display": "DM Serif Display", "body": "Inter", "mono": "IBM Plex Mono" },
+    "roles": {
+      "display": { "size": 88, "lineHeight": 0.98, "weight": 700 },
+      "heading": { "size": 56, "lineHeight": 1.08, "weight": 700 },
+      "body": { "size": 34, "lineHeight": 1.32, "weight": 400 },
+      "label": { "size": 22, "lineHeight": 1.2, "weight": 600 },
+      "caption": { "size": 18, "lineHeight": 1.3, "weight": 400 }
+    },
+    "minimumBodySize": 28
+  },
+  "palette": {
+    "paper": {
+      "background": "#F5F1E8",
+      "surface": "#FFFFFF",
+      "text": "#20201E",
+      "mutedText": "#59564F",
+      "accent": "#B84A35",
+      "accentText": "#FFFFFF",
+      "border": "#D8D1C4"
+    },
+    "ink": {
+      "background": "#151719",
+      "surface": "#24282B",
+      "text": "#F5F3EE",
+      "mutedText": "#C3C6C7",
+      "accent": "#F0B44D",
+      "accentText": "#171717",
+      "border": "#444A4E"
+    }
+  },
+  "layout": {
+    "maxConsecutiveSameLayout": 2,
+    "onePrimaryIdeaPerSlide": true,
+    "allowLayoutVariation": true
+  },
+  "accessibility": {
+    "wcagTarget": "AA",
+    "normalTextContrast": 4.5,
+    "largeTextContrast": 3,
+    "doNotUseColorAlone": true
+  }
+}
