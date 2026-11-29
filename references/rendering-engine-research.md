@@ -30,6 +30,8 @@ Scores are this project's fit assessment based on inspected README/package/confi
 | 4 | [kakil/instagram-carousel-api](https://github.com/kakil/instagram-carousel-api) | FastAPI service boundaries, image service abstraction, request validation, n8n integration | Optional automation adapter later; not the primary renderer |
 | 5 | [tenfoldmarc/carousel-lite](https://github.com/tenfoldmarc/carousel-lite) | Minimal theme.json + slides.json + Puppeteer rendering workflow | Reference for simple batch mode; not enough as product foundation |
 | 6 | [Schlomoh/insta_carousel_generator](https://github.com/Schlomoh/insta_carousel_generator) | Interactive prompts, preview/edit loop, Vite/React, tests | Legacy reference only; dependency snapshot is older (React 18, Vite 4, TypeScript 4.9) |
+| Bonus QA reference | [yunttopia/html-carousel-renderer](https://github.com/yunttopia/html-carousel-renderer) | Playwright/Chromium renderer with 1080×1350 4:5 output, overflow/overlap/line-break/network checks, stop-on-failure, manifest and tests | Strongest reference for the renderer's preflight and fail-closed QA behavior; compare Playwright vs Puppeteer before selecting one browser automation package |
+| Bonus workflow reference | [tenfoldmarc/carousel-suite-skill](https://github.com/tenfoldmarc/carousel-suite-skill) | Separates idea, copy, design and delivery into four skills; approves copy before rendering | Borrow staged workflow and reusable brand templates; README describes 1080×1440, so correct dimensions to 1080×1350 for 4:5 |
 
 ### Findings and caveats
 
@@ -62,6 +64,12 @@ Adopt content/theme separation and sample theme preview. Set dimensions from one
 
 #### 6. Schlomoh/insta_carousel_generator — legacy reference
 The README describes Vite/React, OpenAI integration, prompts, previews, editing and export. The current package snapshot uses React 18.2, Vite 4.3, TypeScript 4.9, styled-components 5 and related older versions. GitHub's indexed README shows a tests directory and MIT claim. Treat it as an interaction/test reference, not a codebase to fork without a dependency and maintenance audit.
+
+### Additional repository findings
+
+The user named tenfoldmarc/carousel-lite. A separate current project by the same maintainer, tenfoldmarc/carousel-suite-skill, is a more developed staged workflow: it separates idea, copy, design and delivery, builds reusable brand templates, and asks for copy approval before rendering. Its README still states 1080×1440 as 4:5, which is mathematically incorrect; our canonical 4:5 target remains 1080×1350.
+
+The strongest additional quality-control reference found during this audit is yunttopia/html-carousel-renderer. It uses Playwright/Chromium, outputs 1080×1350, refuses to write output when text overflows or boxes overlap, checks line breaking and blocked network requests, and writes a manifest with dimensions and hashes. Its README documents 23 tests. It explicitly warns that its layout checks do not assess contrast, spelling or meaning, so Carousel Studio must keep separate editorial and accessibility QA. This project's architecture should strongly influence our renderer preflight design.
 
 ## Rendering engines: decision
 
@@ -110,6 +118,10 @@ Brief + required question → content intelligence → typed carousel document (
 - schemas/ — Zod schemas for brief, brand, carousel, slide and export request.
 - storage/ — local project, brand, templates, references and history.
 - tests/visual/ — fixture carousels, screenshots and regression comparisons.
+
+### Puppeteer vs Playwright
+
+Both drive a real Chromium browser, so neither is inherently sharper just because of its name. Screenshot quality comes from exact CSS-pixel dimensions, loaded fonts/assets, stable layout, no transforms/upscaling and validation. Keep Puppeteer as the first implementation choice because it matches the primary Open Carrusel reference and the user's initial direction. Before locking the dependency, build the same three fixture slides with Playwright and compare output determinism, install footprint, test ergonomics and CI behavior. Do not install both in production. The yunttopia renderer is a particularly useful source of fail-closed preflight patterns, not a dependency to copy wholesale.
 
 ## Quality gates — prevent broken or soft PNG exports
 A successful file write is not a successful export. Every export must pass:
