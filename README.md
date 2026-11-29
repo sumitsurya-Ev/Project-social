@@ -86,6 +86,7 @@ See [Source Repository Audit](references/source-repository-audit.md) and [Render
 5. Accessibility and phone readability are part of visual quality.
 6. Visual novelty must never come at the cost of factual integrity.
 7. Never shrink text to force too much copy onto a slide; rewrite or redesign it.
+8. SVG-first visuals: use editable vector graphics for diagrams, icons, charts and illustrations; reserve raster imagery for photography or cases that genuinely need pixels.
 
 ## Contributing
 Keep guidance modular. Add new content modes, layouts and typography presets as separate reference files. Record upstream sources and licences before importing code or assets. Run the quality checklist whenever the skill or design system changes.
