@@ -1,76 +1,103 @@
-# Renderer Implementation Roadmap
+# Visual Design Studio — Implementation Roadmap
 
-## Current repository status
+## Current status
 
-The current v2 branch is an instruction, design-system and research specification. It is **not yet a working carousel application**. It does not currently contain an app, an HTML slide template, a renderer, a preview, a font specimen page, automated visual checks or a PNG/ZIP export implementation.
+The feature branch is a design-system/skill specification plus browser examples. It is not yet a full application or production renderer. There is no persistent user project store, upload manager, adaptive intake state machine, layout editor, print preflight engine, QR validation service, or production export pipeline.
 
-The quality documents state intended acceptance criteria. They are not evidence that the checks already run.
+## Phase 0 — Contract and scope
 
-## Implementation phases
+- Use artifact-neutral concepts: brief, artifact, page/artboard, asset, placement, art direction, render, proof and export.
+- Keep Instagram carousel as one artifact type, not the product's identity.
+- Validate brief, asset manifest, design document, output specification and approval state with schemas.
+- Maintain explicit distinction between must-keep constraints, user preferences, agent assumptions and agent recommendations.
+- Create fixture projects for poster, student event, business card, carousel, deck, editorial page, menu and packaging label.
 
-### Phase 0 — Lock the contracts
-- Define typed schemas for brief, brand, palette, typography, slide, asset provenance and export manifest.
-- Make canvas size, safe area, minimum type sizes and semantic tokens single-source configuration.
-- Resolve the operating-mode rules so Guided and Quick do not contradict one another.
-- Add representative fixtures: editorial, dark, risograph, photo-led, data-led and hand-drawn.
+Acceptance: all fixture briefs validate; missing critical facts are identified; inferred defaults are marked.
 
-**Acceptance:** schemas validate sample projects; invalid slide and asset records fail with readable errors.
+## Phase 1 — Conversational intake and upload workflow
 
-### Phase 1 — Deterministic renderer
-- Build one HTML/CSS slide document used for both preview and export.
-- Use actual Chromium rendering at exact target pixel dimensions.
-- Load local/verified font files and wait for document.fonts.ready, image decode and a renderer-ready flag.
-- Keep model output as validated data; never execute model-authored JavaScript.
-- Sanitize SVGs and prohibit scripts, event handlers and unsafe external references.
+- Implement progressive Q&A using conditional questions and quick/guided/professional modes.
+- Asset ingest: classify uploads, preserve originals, generate previews, identify dimensions/colour profile/transparency and create provenance records.
+- Asset placement plan: hierarchy, size, crop, location, layer and protected zones.
+- Show one labelled wireframe before detailed rendering.
+- Lock user-approved assets and placements.
 
-**Acceptance:** identical input produces repeatable slides; exact dimensions; no missing assets; preview/export parity is verified on fixtures.
+Acceptance: no repeated questions; user can delegate; uploaded assets can be assigned, placed, locked and replaced without losing unrelated choices.
 
-### Phase 2 — Fail-closed preflight
-- Measure all text using the browser's actual layout engine.
-- Detect overflow, clipped content, unsafe margins, unintended overlaps and out-of-bounds SVGs.
-- Calculate contrast for each semantic text/background pair.
-- Check image resolution, broken asset URLs, font fallback and slide order.
-- Fail export for hard errors rather than silently producing a broken deck.
+## Phase 2 — Design decision engine
 
-**Acceptance:** intentionally broken fixtures fail with useful diagnostic messages; passing fixtures create valid PNGs and a manifest.
+- Resolve audience, message, artifact and use environment.
+- Generate three distinct creative directions, not palette-only variations.
+- Score against relevance, hierarchy, audience fit, coherence, distinctiveness, authenticity and production feasibility.
+- Enforce hard constraints before scoring.
+- Explain recommendations in plain language.
+- Add material/texture selection only after the visual concept is stable.
 
-### Phase 3 — Useful editing workflow
-- Guided content brief and visual preference rounds.
-- Slide outline approval before rendering.
-- Filmstrip, slide selection, regeneration with deck context and revision history.
-- Global design controls for palette, typography, texture and visual style.
-- Per-slide controls for composition, content and asset placement.
-- Preserve user changes when regenerating a single slide.
+Acceptance: every recommended treatment has a reason; texture can legitimately be "none"; user can select or override with trade-off guidance.
 
-**Acceptance:** changing one slide does not reset the deck; global changes propagate to dependent properties and trigger layout remeasurement.
+## Phase 3 — Deterministic rendering and preview
 
-### Phase 4 — Resource and provenance layer
-- Resource registry for fonts, textures, illustrations, icons, photos, video, motion and 3D.
-- Licence metadata and attribution handling.
-- SVG sanitizer and image/font asset loader.
-- Local cache with source references and version records.
+- Build a typed design document and one HTML/CSS rendering contract for all preview/export.
+- Use local/verified fonts and image assets; wait for document.fonts.ready and image decode.
+- Use SVG/HTML for live typography, marks, shapes, diagrams and layout.
+- Build a safe asset renderer for photo, logo, QR, illustration and texture layers.
+- Add accurate crop, contain/cover, clipping, masks, placement and stacking.
+- Keep editable flat artwork separate from photorealistic mockup output.
 
-**Acceptance:** every imported asset has a provenance record; an unlicensed or unknown asset cannot silently enter a commercial export.
+Acceptance: exact dimensions and repeatable output; same document in preview/export; no model-authored executable JavaScript.
 
-### Phase 5 — Visual regression and release
-- Golden fixture set and screenshot snapshots.
-- Pixel-difference review with a controlled antialiasing threshold.
-- Browser/font-version pinning in CI.
-- Export manifest with dimensions, theme, slide order, source references and hashes.
-- Test across supported fonts, languages and output formats.
+## Phase 4 — Quality and print production
 
-**Acceptance:** CI catches layout regressions; output is inspected at native size and phone scale; release notes disclose what has and has not been tested.
+- Detect overflow, clipping, collisions, missing fonts, broken assets and unsafe margins.
+- Calculate digital text contrast; inspect actual text over image/texture regions.
+- Verify QR payload, four-module quiet zone and final output scan.
+- Add print specs supplied by printer: trim, bleed, colour profile, PDF/X preset, stock and finish.
+- Generate PDF and raster outputs; use provider-specified colour conversion/output intent.
+- Mark mockup, screen preview and production-ready export as separate deliverables.
 
-## Required tests
+Acceptance: deliberate failure fixtures are rejected; print exports pass a technical preflight; QR code is tested.
 
-- Long headline, long paragraph, dense finance example and large numerals.
-- Missing font, slow font, missing photo, broken SVG and blocked remote asset.
-- Light-on-dark, dark-on-light, overlay on photo and texture under body copy.
-- Non-English glyphs, punctuation, currency symbols and mixed-script content.
-- Minimum and maximum slide count, unusual aspect ratios and changed safe areas.
-- User global redesign and single-slide regeneration.
-- Static export and motion export, including final-frame readability when motion is requested.
+## Phase 5 — Editing experience
 
-## Stop conditions
+- Project brief summary, asset rail, art-direction comparison and labelled wireframe.
+- Artboard/canvas preview with safe area and bleed overlays.
+- Per-asset placement inspector and lock controls.
+- Global controls for palette, typography, material, texture intensity and image treatment.
+- Per-page edits and deck-aware regeneration with history/undo.
+- Quick revisions in natural language while preserving approved constraints.
 
-Do not call the project production-ready while it is still only a skill/document set. Do not ship a renderer that silently clips, shrinks or rasterizes typography at low resolution. Do not add a canvas editor before preview/export parity is stable.
+Acceptance: changing one dimension updates dependent components without resetting locked elements or causing silent layout damage.
+
+## Phase 6 — Resource/provenance and regression system
+
+- Resource registry organised by effect/use rather than raw file type.
+- License records with permission to use in end product, redistribute raw file, embed, modify and use for AI training kept separate.
+- Do not bundle restricted source assets in the repo.
+- Create screenshot fixtures for light, dark, textured, photo-led, editorial, poster, card and multi-page layouts.
+- Pin browser/font versions in CI and compare visual snapshots with controlled antialiasing tolerance.
+
+Acceptance: source/licence metadata is always attached to imported assets; visual regressions are caught; no output is labelled production-ready without required checks.
+
+## Suggested technical stack
+
+- UI: Next.js + React + TypeScript.
+- State/data: Zod schemas and versioned JSON design documents.
+- Preview/export: one HTML/CSS document rendered in Chromium; keep Puppeteer or Playwright as one chosen browser automation dependency, not both by default.
+- SVG: generated/controlled vector primitives, sanitize imported SVG, reject scripts, event handlers and unsafe external references.
+- Raster operations: Sharp for crop, resize, format conversion, pixel inspection and final raster validation.
+- PDF: use a print pipeline that can preserve vector/text and assign the printer's specified output intent. Do not assume a browser-generated PDF alone guarantees CMYK/PDF-X compliance.
+- QR: generate from exact confirmed payload; decode and scan-test final output.
+- Visual regression: stable fixtures plus browser screenshots.
+- Storage: original upload + derived copies, source metadata, hash and revision history.
+
+## Priority order
+
+P0: adaptive brief + asset/placement contract + deterministic renderer + fail-closed preflight.
+
+P1: art-direction alternatives + wireframe approval + global/per-asset editing.
+
+P2: texture/material resource integration + multi-artifact templates + mockup renderer.
+
+P3: motion and interactive exports, additional print workflows, collaborative editing.
+
+Do not start with a huge effect library or a canvas editor. A predictable design document, clear intake and reliable rendering have higher leverage.
