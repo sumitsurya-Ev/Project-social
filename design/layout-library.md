@@ -1,6 +1,6 @@
 # Layout Library
 
-Layouts are reusable composition recipes. Use different layouts within one visual identity.
+Layouts are reusable composition recipes. Use different layouts within one visual identity. These patterns are not fixed templates: apply `spatial-composition-system.md` to decide grid, zones, positive/negative space, focal anchor and the actual spacing relationships for each use.
 
 ## Core layout patterns
 1. Hero hook: large display statement + one anchor.
