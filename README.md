@@ -14,6 +14,7 @@ The user should not need to know design jargon or customize every detail. The ag
 - Asset classification, integrity, placement, protected zones and approval workflow.
 - Reference-link and image analysis without cloning artwork.
 - Design theory for hierarchy, grids, typography, colour, balance, Gestalt, materiality and print.
+- Spatial composition system for content-aware grids, whitespace, focal points, asset fit, editorial rhythm and measurable layout preflight.
 - Art-direction catalog covering editorial, Swiss, brutalist, risograph, hand-drawn, collage, photo-led, technical, experimental typography and 3D.
 - Realism/materiality rules, including TextureLabs-style processes and when not to use texture.
 - Resource directory covering fonts, textures, overlays, photos, illustrations, icons, 3D, archives, motion and inspiration.
@@ -61,6 +62,7 @@ design/
   style-catalog.md
   style-presets.json
   realism-and-materiality.md
+  spatial-composition-system.md
   production-design-theory.md
   resource-library.md
   design-principles.md
