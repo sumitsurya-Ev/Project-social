@@ -28,7 +28,14 @@ Acceptance: no repeated questions; user can delegate; uploaded assets can be ass
 
 - Resolve audience, message, artifact and use environment.
 - Generate three distinct creative directions, not palette-only variations.
-- Score against relevance, hierarchy, audience fit, coherence, distinctiveness, authenticity and production feasibility.
+- Parse copy and assets into semantic content units with priority, adjacency, relationship, visual role, length and protected-zone constraints.
+- Generate content-aware candidate grids and compositions; do not use fixed x/y coordinates or one universal slide skeleton as the primary layout logic.
+- Place the dominant focal point and its counterweight before allocating supporting content.
+- Model positive and negative space as first-class composition regions; never optimize for canvas occupancy or fill every unused region.
+- Measure text with the actual loaded font, size, weight and line height before committing block geometry.
+- Select visual anchors using semantic fit, silhouette, aspect ratio, detail density, crop tolerance, surrounding copy and rights metadata.
+- Apply relational spacing tokens; group labels, values, units, captions and source notes by proximity.
+- Score against relevance, hierarchy, audience fit, grid coherence, focal clarity, grouping, positive/negative-space balance, editorial rhythm, distinctiveness, authenticity and production feasibility.
 - Enforce hard constraints before scoring.
 - Explain recommendations in plain language.
 - Add material/texture selection only after the visual concept is stable.
@@ -49,13 +56,17 @@ Acceptance: exact dimensions and repeatable output; same document in preview/exp
 ## Phase 4 — Quality and print production
 
 - Detect overflow, clipping, collisions, missing fonts, broken assets and unsafe margins.
+- Detect unintended overlaps, near-collisions, accidental narrow gaps, inconsistent alignment axes and detached labels/captions.
+- Evaluate reading-order hierarchy at native and thumbnail scale; flag multiple competing focal points.
+- Inspect distribution and shape of negative space; do not treat blank area as an error by itself.
+- Check that image silhouette, crop, aspect ratio and detail density fit the assigned content zone.
 - Calculate digital text contrast; inspect actual text over image/texture regions.
 - Verify QR payload, four-module quiet zone and final output scan.
 - Add print specs supplied by printer: trim, bleed, colour profile, PDF/X preset, stock and finish.
 - Generate PDF and raster outputs; use provider-specified colour conversion/output intent.
 - Mark mockup, screen preview and production-ready export as separate deliverables.
 
-Acceptance: deliberate failure fixtures are rejected; print exports pass a technical preflight; QR code is tested.
+Acceptance: deliberate failure fixtures are rejected; print exports pass a technical preflight; QR code is tested; layout preflight catches geometry, text-fit and grouping defects without penalising intentional negative space.
 
 ## Phase 5 — Editing experience
 
