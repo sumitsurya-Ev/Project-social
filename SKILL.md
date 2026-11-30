@@ -22,6 +22,9 @@ Read the relevant files before making decisions:
 - `design/style-catalog.md` — understand style, background, texture, typography and motion vocabulary.
 - `design/resource-library.md` — discover free/open resources and their restrictions.
 - `design/style-presets.json` — starting art directions; never treat a preset as an unchangeable template.
+- `assets/font-specimens.html` — open in a browser to compare actual font samples (requires internet for Google Fonts).
+- `assets/style-atlas.html` — open in a browser to compare the eight visual systems.
+- `assets/slide-template.html` — SVG-first 4:5 sample template; it is not a production renderer.
 - `design/design-principles.md`, `design/layout-library.md`, `design/typography-system.md`, `design/font-pairings.md` and `design/color-system.md` — apply the actual system.
 - `quality/quality-checklist.md`, `quality/contrast-and-text-fit.md` and `quality/design-scorecard.md` — review the rendered work.
 - `references/rendering-engine-research.md` and `quality/renderer-implementation-roadmap.md` — understand renderer capabilities and what remains unbuilt.
