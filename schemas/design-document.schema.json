@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "design-document.schema.json",
+  "title": "Visual Design Document",
+  "type": "object",
+  "required": ["schemaVersion", "artifactType", "pages", "artDirection"],
+  "properties": {
+    "schemaVersion": {"type": "string"},
+    "projectId": {"type": "string"},
+    "artifactType": {"type": "string"},
+    "output": {
+      "type": "object",
+      "properties": {
+        "medium": {"type": "string", "enum": ["digital", "print", "both", "presentation", "motion", "physical-product"]},
+        "width": {"type": "number", "exclusiveMinimum": 0},
+        "height": {"type": "number", "exclusiveMinimum": 0},
+        "unit": {"type": "string", "enum": ["px", "mm", "cm", "in"]},
+        "bleed": {"type": "number", "minimum": 0},
+        "safeMargin": {"type": "number", "minimum": 0},
+        "colorMode": {"type": "string", "enum": ["RGB", "CMYK", "spot", "unknown"]},
+        "profile": {"type": "string"},
+        "exportFormats": {"type": "array", "items": {"type": "string"}}
+      },
+      "required": ["medium", "width", "height", "unit"],
+      "additionalProperties": false
+    },
+    "artDirection": {
+      "type": "object",
+      "required": ["routeId", "rationale"],
+      "properties": {
+        "routeId": {"type": "string"},
+        "rationale": {"type": "string"},
+        "paletteId": {"type": "string"},
+        "fontRoles": {"type": "object"},
+        "grid": {"type": "object"},
+        "materialProfile": {"type": "string"},
+        "textureLevel": {"type": "integer", "minimum": 0, "maximum": 3},
+        "lockedRules": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": true
+    },
+    "pages": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["pageId", "elements"],
+        "properties": {
+          "pageId": {"type": "string"},
+          "label": {"type": "string"},
+          "width": {"type": "number", "exclusiveMinimum": 0},
+          "height": {"type": "number", "exclusiveMinimum": 0},
+          "elements": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["elementId", "type", "x", "y", "width", "height"],
+              "properties": {
+                "elementId": {"type": "string"},
+                "type": {"type": "string", "enum": ["text", "image", "svg", "shape", "qr", "group", "line", "chart", "texture", "video"]},
+                "x": {"type": "number", "minimum": 0},
+                "y": {"type": "number", "minimum": 0},
+                "width": {"type": "number", "exclusiveMinimum": 0},
+                "height": {"type": "number", "exclusiveMinimum": 0},
+                "zIndex": {"type": "integer"},
+                "assetId": {"type": "string"},
+                "text": {"type": "string"},
+                "style": {"type": "object"},
+                "placementLocked": {"type": "boolean"},
+                "protected": {"type": "boolean"},
+                "altText": {"type": "string"}
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "approval": {
+      "type": "object",
+      "properties": {
+        "brief": {"type": "boolean"},
+        "artDirection": {"type": "boolean"},
+        "wireframe": {"type": "boolean"},
+        "final": {"type": "boolean"}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
