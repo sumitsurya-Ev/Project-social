@@ -1,0 +1,140 @@
+{
+  "schemaVersion": "1.0",
+  "description": "Artifact families and safe starter specifications. These are defaults for design reasoning, not printer guarantees; ask for the actual platform or print supplier specification.",
+  "artifactFamilies": [
+    {
+      "id": "poster",
+      "name": "Poster",
+      "purposeExamples": ["event", "campaign", "announcement", "exhibition", "recruitment", "public information"],
+      "dimensions": [
+        {"label": "A3", "width": 297, "height": 420, "unit": "mm", "status": "standard-option"},
+        {"label": "A2", "width": 420, "height": 594, "unit": "mm", "status": "standard-option"},
+        {"label": "A4", "width": 210, "height": 297, "unit": "mm", "status": "standard-option"},
+        {"label": "Custom", "width": null, "height": null, "unit": "mm", "status": "ask"}
+      ],
+      "requiredFields": ["headline"],
+      "conditionalFields": ["eventDate", "eventTime", "venue", "cta", "qrCode", "sponsorMarks"],
+      "hierarchy": ["headline", "primaryVisual", "dateOrKeyFact", "supportingDetails", "cta", "identityAndSponsors"],
+      "productionQuestions": ["viewingDistance", "printOrDigital", "printerBleed", "outputProfile"]
+    },
+    {
+      "id": "flyer",
+      "name": "Flyer",
+      "purposeExamples": ["promotion", "event", "recruitment", "information"],
+      "dimensions": [
+        {"label": "A5", "width": 148, "height": 210, "unit": "mm", "status": "standard-option"},
+        {"label": "A4", "width": 210, "height": 297, "unit": "mm", "status": "standard-option"},
+        {"label": "Custom", "width": null, "height": null, "unit": "mm", "status": "ask"}
+      ],
+      "requiredFields": ["headline", "keyInformation"],
+      "conditionalFields": ["date", "venue", "contact", "qrCode", "sponsors"],
+      "hierarchy": ["headline", "benefitOrPurpose", "details", "visual", "cta", "contact"]
+    },
+    {
+      "id": "business-card",
+      "name": "Business card",
+      "purposeExamples": ["networking", "personal identity", "company identity"],
+      "dimensions": [
+        {"label": "India 90x55 mm (confirm printer)", "width": 90, "height": 55, "unit": "mm", "status": "regional-suggestion"},
+        {"label": "US 3.5x2 in", "width": 3.5, "height": 2, "unit": "in", "status": "regional-suggestion"},
+        {"label": "Custom", "width": null, "height": null, "unit": "mm", "status": "ask"}
+      ],
+      "requiredFields": ["nameOrOrganization", "atLeastOneContactMethod"],
+      "conditionalFields": ["role", "phone", "email", "website", "address", "qrCode", "socialHandles"],
+      "hierarchy": ["nameOrBrand", "roleOrDescriptor", "primaryContact", "secondaryContact", "qrCode"],
+      "productionQuestions": ["singleOrDoubleSided", "paperStock", "finish", "printerBleed"]
+    },
+    {
+      "id": "invitation",
+      "name": "Invitation",
+      "purposeExamples": ["wedding", "birthday", "formal event", "community gathering"],
+      "dimensions": [{"label": "A6", "width": 105, "height": 148, "unit": "mm", "status": "standard-option"}, {"label": "Custom", "width": null, "height": null, "unit": "mm", "status": "ask"}],
+      "requiredFields": ["eventName", "hostOrOrganizer", "date", "time", "venue"],
+      "conditionalFields": ["dressCode", "rsvp", "map", "qrCode"],
+      "hierarchy": ["eventName", "host", "dateAndTime", "venue", "rsvp"]
+    },
+    {
+      "id": "social-post",
+      "name": "Social post",
+      "purposeExamples": ["announcement", "promotion", "education", "brand communication"],
+      "dimensions": [{"label": "Portrait 4:5", "width": 1080, "height": 1350, "unit": "px", "status": "common-option"}, {"label": "Square 1:1", "width": 1080, "height": 1080, "unit": "px", "status": "common-option"}, {"label": "Story 9:16", "width": 1080, "height": 1920, "unit": "px", "status": "common-option"}],
+      "requiredFields": ["mainMessage"],
+      "conditionalFields": ["caption", "cta", "brandMark", "socialHandle"],
+      "hierarchy": ["mainMessage", "visualAnchor", "supportingCopy", "cta", "brandMark"]
+    },
+    {
+      "id": "carousel",
+      "name": "Carousel / multi-slide post",
+      "purposeExamples": ["education", "story", "breakdown", "listicle", "campaign"],
+      "dimensions": [{"label": "Portrait 4:5", "width": 1080, "height": 1350, "unit": "px", "status": "common-option"}],
+      "requiredFields": ["topic", "readerOutcome"],
+      "conditionalFields": ["slideCount", "sources", "caption", "altText"],
+      "hierarchy": ["hook", "context", "mainIdea", "evidence", "nuance", "application", "payoff"]
+    },
+    {
+      "id": "presentation",
+      "name": "Presentation",
+      "purposeExamples": ["pitch", "classroom", "workshop", "report", "lecture"],
+      "dimensions": [{"label": "Widescreen 16:9", "width": 1920, "height": 1080, "unit": "px", "status": "common-option"}, {"label": "4:3", "width": 1440, "height": 1080, "unit": "px", "status": "legacy-option"}],
+      "requiredFields": ["presentationGoal", "audience"],
+      "conditionalFields": ["speakerNotes", "sources", "brandTheme"],
+      "hierarchy": ["slideTitle", "keyPoint", "evidenceOrVisual", "sourceOrTakeaway"]
+    },
+    {
+      "id": "brochure",
+      "name": "Brochure",
+      "purposeExamples": ["organization profile", "product/service information", "tourism", "event programme"],
+      "dimensions": [{"label": "A4 tri-fold flat", "width": 297, "height": 210, "unit": "mm", "status": "printer-confirmation-required"}, {"label": "Custom", "width": null, "height": null, "unit": "mm", "status": "ask"}],
+      "requiredFields": ["purpose", "keyInformation"],
+      "conditionalFields": ["foldStyle", "panels", "contact", "images", "qrCode"],
+      "hierarchy": ["coverMessage", "panelHeadings", "bodyCopy", "visuals", "contactAndCta"]
+    },
+    {
+      "id": "menu",
+      "name": "Menu",
+      "purposeExamples": ["restaurant", "cafe", "event food", "price list"],
+      "dimensions": [{"label": "A4 portrait", "width": 210, "height": 297, "unit": "mm", "status": "common-option"}, {"label": "Custom", "width": null, "height": null, "unit": "mm", "status": "ask"}],
+      "requiredFields": ["itemsAndPrices"],
+      "conditionalFields": ["categories", "descriptions", "dietaryLabels", "allergens", "qrCode"],
+      "hierarchy": ["category", "itemName", "price", "description", "dietaryOrAllergenNotes"]
+    },
+    {
+      "id": "label-packaging",
+      "name": "Label / packaging",
+      "purposeExamples": ["product label", "package sleeve", "box design", "bottle label"],
+      "dimensions": [{"label": "Custom dieline", "width": null, "height": null, "unit": "mm", "status": "required"}],
+      "requiredFields": ["productName", "mandatoryCopy"],
+      "conditionalFields": ["barcode", "ingredients", "warnings", "batchInfo", "brandMark", "dieline"],
+      "hierarchy": ["brand", "productName", "keyBenefit", "mandatoryInformation", "barcodeOrCode"],
+      "productionQuestions": ["dieline", "stock", "finish", "colourProfile", "minimumTypeSize"]
+    },
+    {
+      "id": "editorial-page",
+      "name": "Editorial page / zine",
+      "purposeExamples": ["article", "interview", "zine", "report", "lookbook"],
+      "dimensions": [{"label": "A4", "width": 210, "height": 297, "unit": "mm", "status": "standard-option"}, {"label": "A5", "width": 148, "height": 210, "unit": "mm", "status": "standard-option"}],
+      "requiredFields": ["copy"],
+      "conditionalFields": ["byline", "images", "captions", "folios", "sources"],
+      "hierarchy": ["headline", "standfirst", "bodyColumns", "imagesAndCaptions", "folio"]
+    },
+    {
+      "id": "certificate",
+      "name": "Certificate",
+      "purposeExamples": ["achievement", "participation", "award"],
+      "dimensions": [{"label": "A4 landscape", "width": 297, "height": 210, "unit": "mm", "status": "standard-option"}],
+      "requiredFields": ["recipient", "achievement", "issuer"],
+      "conditionalFields": ["date", "signature", "seal", "serialNumber"],
+      "hierarchy": ["issuer", "certificateTitle", "recipient", "achievement", "signatureAndDate"]
+    },
+    {
+      "id": "signage",
+      "name": "Signage / wayfinding",
+      "purposeExamples": ["direction", "safety", "identification", "navigation"],
+      "dimensions": [{"label": "Site-specific", "width": null, "height": null, "unit": "mm", "status": "required"}],
+      "requiredFields": ["destinationOrInstruction"],
+      "conditionalFields": ["arrows", "symbols", "language", "accessibility"],
+      "hierarchy": ["destinationOrInstruction", "direction", "symbol", "secondaryContext"],
+      "productionQuestions": ["viewingDistance", "lighting", "mounting", "material", "accessibility"]
+    }
+  ]
+}
