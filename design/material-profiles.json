@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "1.0",
+  "principle": "Material profiles are optional, contextual treatments. The clean profile is a first-class recommendation. Never apply texture globally by default.",
+  "profiles": [
+    {
+      "id": "clean-digital",
+      "name": "Clean digital surface",
+      "textureLevel": 0,
+      "materials": ["flat colour", "clean image", "subtle gradient only when useful"],
+      "processCues": [],
+      "protectedLayers": ["all text", "logos", "QR", "data labels"],
+      "bestFor": ["business cards", "corporate collateral", "data graphics", "digital announcements", "presentations", "modern product communication"],
+      "avoid": ["random grain", "fake paper wear", "unmotivated glow"]
+    },
+    {
+      "id": "uncoated-editorial-paper",
+      "name": "Uncoated editorial stock",
+      "textureLevel": 1,
+      "materials": ["paper fibre", "subtle tooth", "soft ink absorption"],
+      "processCues": ["slightly softened background image", "subtle paper surface", "restrained ink texture"],
+      "protectedLayers": ["body text", "small labels", "logos", "QR"],
+      "bestFor": ["editorial pages", "literary events", "workshop flyers", "zines"],
+      "avoid": ["high-frequency noise under small type"]
+    },
+    {
+      "id": "risograph",
+      "name": "Risograph print",
+      "textureLevel": 2,
+      "materials": ["uncoated paper", "spot colour inks", "halftone"],
+      "processCues": ["two or three ink colours", "limited misregistration", "visible dot screen", "slight ink grain"],
+      "protectedLayers": ["critical type", "QR", "fine legal copy"],
+      "bestFor": ["student events", "zines", "community posters", "independent culture"],
+      "avoid": ["random offsets on every element", "too many ink colours", "low contrast text"]
+    },
+    {
+      "id": "xerox-zine",
+      "name": "Photocopy / xerox",
+      "textureLevel": 3,
+      "materials": ["toner", "paper dust", "scan artefacts"],
+      "processCues": ["hard contrast", "copy noise", "edge wear", "scan streaks"],
+      "protectedLayers": ["date/time/venue", "contact details", "QR", "small type"],
+      "bestFor": ["punk/gig posters", "DIY zines", "archival event flyers"],
+      "avoid": ["premium corporate work", "critical copy buried in noise"]
+    },
+    {
+      "id": "screenprint",
+      "name": "Screenprint ink",
+      "textureLevel": 1,
+      "materials": ["opaque spot inks", "stencil edges", "overprint"],
+      "processCues": ["flat ink fields", "limited spot palette", "intentional overprinting"],
+      "protectedLayers": ["small copy", "logos", "QR"],
+      "bestFor": ["music posters", "merchandise", "bold campaign graphics"],
+      "avoid": ["imitating physical print without regard to ink coverage or layer order"]
+    },
+    {
+      "id": "photographic-film",
+      "name": "Photographic film",
+      "textureLevel": 1,
+      "materials": ["film grain", "natural light", "lens response"],
+      "processCues": ["grain mapped to image", "subtle highlight halation where plausible", "controlled colour response"],
+      "protectedLayers": ["typeset overlays", "logos", "data labels"],
+      "bestFor": ["documentary posters", "portraits", "editorial storytelling", "real-world product scenes"],
+      "avoid": ["uniform noise over all vector elements", "fake lens effects without a camera/light rationale"]
+    },
+    {
+      "id": "handmade-collage",
+      "name": "Handmade paper collage",
+      "textureLevel": 2,
+      "materials": ["cut paper", "tape", "card", "adhesive", "soft cast shadows"],
+      "processCues": ["edge variation", "layered depth", "consistent light direction", "purposeful overlap"],
+      "protectedLayers": ["critical copy", "logos", "QR"],
+      "bestFor": ["student club posters", "workshops", "community projects", "personal invitations"],
+      "avoid": ["floating stickers", "inconsistent shadow directions", "random cutout clutter"]
+    },
+    {
+      "id": "hand-painted",
+      "name": "Hand-painted marks",
+      "textureLevel": 2,
+      "materials": ["brush", "ink", "gouache", "watercolour or dry pigment"],
+      "processCues": ["stroke direction", "pressure variation", "pigment edge", "limited palette"],
+      "protectedLayers": ["body copy", "contact details", "logos"],
+      "bestFor": ["art events", "personal storytelling", "cultural posters", "expressive identity"],
+      "avoid": ["using script/brush fonts for long or critical information"]
+    },
+    {
+      "id": "premium-material-mockup",
+      "name": "Premium material presentation mockup",
+      "textureLevel": 1,
+      "materials": ["cotton paper", "soft touch", "foil", "emboss/deboss cues"],
+      "processCues": ["physically plausible lighting", "tight edge shadows", "subtle material response"],
+      "protectedLayers": ["all production artwork"],
+      "bestFor": ["business-card presentations", "stationery concepts", "brand collateral previews"],
+      "avoid": ["presenting simulated foil/emboss as production-ready separations"]
+    }
+  ]
+}
