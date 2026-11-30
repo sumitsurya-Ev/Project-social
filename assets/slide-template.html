@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carousel Studio — SVG-First Slide Template</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --canvas:#f3ead7;--surface:#fff8e9;--text:#1e1b18;--muted:#49423a;
+  --accent:#e8472b;--accent-2:#1f5c6b;--highlight:#f2b632;--line:#cbbfa9;
+  --display:"DM Serif Display",Georgia,serif;--body:"DM Sans",Arial,sans-serif;--mono:"IBM Plex Mono",monospace;
+  --safe:7.8%;--pad:6.2%;--grain-opacity:.06;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#252525;color:var(--text);font-family:var(--body);padding:24px}
+.stage{width:min(100%,1080px);margin:0 auto}
+.slide{width:100%;aspect-ratio:4/5;container-type:inline-size;position:relative;overflow:hidden;background:var(--canvas);isolation:isolate;display:grid;grid-template-rows:auto 1fr auto;padding:var(--pad)}
+.slide:before{content:"";position:absolute;inset:0;z-index:-1;opacity:var(--grain-opacity);background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E")}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:3%;font:600 1.15cqw var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.pill{border:1px solid var(--line);border-radius:999px;padding:.7em 1.1em}
+.content{align-self:center;max-width:92%;position:relative;z-index:1}
+.kicker{font:600 1.35cqw var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 2.6cqw}
+h1{font:400 8.1cqw/.94 var(--display);letter-spacing:-.045em;margin:0;max-width:92%}
+.lede{font:400 2.65cqw/1.36 var(--body);color:var(--muted);max-width:62%;margin:4.5cqw 0 0}
+.visual{position:absolute;right:6%;bottom:18%;width:31%;height:32%;z-index:0}
+.visual svg{width:100%;height:100%;overflow:visible}
+.footer{display:flex;justify-content:space-between;align-items:end;border-top:1px solid var(--line);padding-top:2.2cqw;font:600 1.2cqw var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.footer strong{color:var(--text);font-weight:600}
+@media(max-width:520px){body{padding:10px}.pill{border-radius:6px}}
+</style>
+</head>
+<body>
+<!--
+  SVG-first 4:5 starter slide.
+  Canvas is 1080 x 1350 CSS pixels when rendered at its natural width.
+  Preview scales proportionally in the browser; do not export a low-resolution screenshot and upscale it.
+  Bundle and verify the selected fonts locally for production; this page uses Google Fonts for specimen convenience.
+  Replace the content and SVG with semantic content that explains the topic. Do not keep a decorative graphic that has no job.
+-->
+<div class="stage">
+  <article class="slide" aria-label="Slide one: curiosity hook">
+    <div class="topbar">
+      <span>FIELD NOTES / BUSINESS</span>
+      <span class="pill">A question worth asking</span>
+    </div>
+    <div class="content">
+      <p class="kicker">01 — START WITH THE TENSION</p>
+      <h1>What makes a good idea become a real business?</h1>
+      <p class="lede">The answer is not simply a clever product. Look at the system that turns a problem into value someone chooses to pay for.</p>
+    </div>
+    <div class="visual" aria-hidden="true">
+      <svg viewBox="0 0 300 300" role="presentation">
+        <circle cx="150" cy="150" r="112" fill="none" stroke="#1f5c6b" stroke-width="2"/>
+        <circle cx="150" cy="150" r="78" fill="#e8472b"/>
+        <path d="M150 28 A122 122 0 0 1 272 150" fill="none" stroke="#f2b632" stroke-width="9" stroke-linecap="round"/>
+        <path d="M150 92 L150 208 M92 150 L208 150" stroke="#1e1b18" stroke-width="2" opacity=".5"/>
+        <circle cx="150" cy="150" r="13" fill="#f3ead7"/>
+        <path d="M150 150 L220 90" fill="none" stroke="#1e1b18" stroke-width="6" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="footer">
+      <span><strong>CAROUSEL STUDIO</strong> / EDITORIAL SYSTEM</span>
+      <span>01 / 07</span>
+    </div>
+  </article>
+</div>
+</body>
+</html>
