@@ -20,6 +20,9 @@ Read the relevant modules for each request:
 - `intelligence/design-decision-engine.md` — evaluate and select art direction.
 - `intelligence/asset-provenance.md` — sources, licenses and reuse permissions.
 - `design/artifact-catalog.json` — artifact families and starting dimensions.
+- `design/material-profiles.json` — optional process/material treatments with protected layers.
+- `schemas/design-brief.schema.json`, `schemas/asset-manifest.schema.json` and `schemas/design-document.schema.json` — structured data contracts.
+- `assets/brief-builder-prototype.html` — local interactive Q&A, asset placement and wireframe hand-off prototype.
 - `design/style-catalog.md` and `design/style-presets.json` — visual languages and example systems.
 - `design/realism-and-materiality.md` — authenticity, textures and human visual character.
 - `design/production-design-theory.md` — hierarchy, grids, typography, colour, QR and print.
