@@ -1,46 +1,80 @@
-# Carousel Studio V2
+# Visual Design Studio (Project-social)
 
-**Carousel Studio is an AI art director, editorial planner and visual-design system for high-quality social carousels.** It supports founder stories, founder updates, finance, business ideas, company breakdowns, explainers, listicles and build-in-public updates.
+**An AI art director and production-aware design system for visual communication.** The system supports posters, student-club and event creatives, business cards, flyers, invitations, social posts and carousels, presentations, brochures, menus, editorial pages, packaging, certificates, signage and custom artifacts.
 
-The design knowledge is intended to be broader than carousel templates: typography, colour, material surfaces, textures, illustration, photography, icons, motion, 3D and visual storytelling are treated as reusable disciplines. Instagram 4:5 is the current default output target, not the limit of the design system.
+Carousel design remains supported, but is no longer the product's boundary.
 
-## What the specification covers
+## Product promise
 
-- Content modes, evidence handling, logical angle generation and narrative planning.
-- Guided creative brief and art-direction selection.
-- A style catalog spanning editorial, Swiss, brutalist, risograph, paper craft, hand-drawn, hand-painted, photo-led, technical, data-led, experimental typography and 3D.
-- Semantic design tokens, typography roles, palette roles and layout patterns.
-- A curated resource library for fonts, colour tools, textures, backgrounds, illustrations, icons, photos, animation, 3D and design references.
-- SVG-first asset logic and asset licensing/provenance rules.
-- A quality scorecard, preflight checklist and renderer implementation roadmap.
+The user should not need to know design jargon or customize every detail. The agent should understand the task, audience and medium; ask only the questions that matter; recommend a coherent visual direction; explain trade-offs; classify and place uploaded assets; show a wireframe; then create and validate the artifact.
+
+## What the repository includes
+
+- Adaptive brief and progressive Q&A flow.
+- Asset classification, integrity, placement, protected zones and approval workflow.
+- Reference-link and image analysis without cloning artwork.
+- Design theory for hierarchy, grids, typography, colour, balance, Gestalt, materiality and print.
+- Art-direction catalog covering editorial, Swiss, brutalist, risograph, hand-drawn, collage, photo-led, technical, experimental typography and 3D.
+- Realism/materiality rules, including TextureLabs-style processes and when not to use texture.
+- Resource directory covering fonts, textures, overlays, photos, illustrations, icons, 3D, archives, motion and inspiration.
+- Artifact catalog and JSON schemas for briefs and asset provenance.
+- Quality scorecard, production checklist and implementation roadmap.
+
+## Main workflow
+
+```text
+Understand the task
+        ↓
+Adaptive questions (only missing essentials)
+        ↓
+Confirm content, medium and constraints
+        ↓
+Inspect references and uploaded assets
+        ↓
+Three distinct art directions + expert recommendation
+        ↓
+Asset placement plan + labelled wireframe
+        ↓
+User approves / locks / revises
+        ↓
+Final design and output-specific preflight
+        ↓
+Artwork + mockup + production files (where supported)
+```
 
 ## Repository map
 
 ```
 SKILL.md
 intelligence/
+  intake-workflow.md
+  asset-placement-workflow.md
+  reference-analysis.md
+  design-decision-engine.md
+  asset-provenance.md
   content-modes.md
   creative-thinking.md
-  design-decision-engine.md
   research-methodology.md
-  asset-provenance.md
-writing/
-  word-limits.md
-  terminology-glossary.md
 design/
+  artifact-catalog.json
+  style-catalog.md
+  style-presets.json
+  realism-and-materiality.md
+  production-design-theory.md
+  resource-library.md
   design-principles.md
   design-tokens.json
-  style-presets.json
-  style-catalog.md
-  resource-library.md
-  layout-library.md
   typography-system.md
   font-pairings.md
   color-system.md
+  layout-library.md
+schemas/
+  design-brief.schema.json
+  asset-manifest.schema.json
 quality/
   quality-checklist.md
-  contrast-and-text-fit.md
   design-scorecard.md
+  contrast-and-text-fit.md
   renderer-implementation-roadmap.md
 assets/
   font-specimens.html
@@ -49,41 +83,36 @@ assets/
 references/
   source-repository-audit.md
   rendering-engine-research.md
+writing/
+  word-limits.md
+  terminology-glossary.md
 ```
 
-## Browser previews
+## Browser examples
 
-Open `assets/font-specimens.html` to compare real type specimens, `assets/style-atlas.html` to inspect the eight starter art directions, and `assets/slide-template.html` to study the SVG-first 4:5 slide structure. The specimen pages load Google Fonts and need an internet connection. They are static design previews and a starter template—not a live editor or production export engine.
+- `assets/font-specimens.html`: compare typography specimens.
+- `assets/style-atlas.html`: compare starter art directions.
+- `assets/slide-template.html`: SVG-first 4:5 social-slide example.
 
-## Rendering status — read this before using the repo
+These are static examples, not a connected editing application.
 
-The current v2 branch is a **skill and design-system specification**, not a completed application. It does not yet include a working HTML slide renderer, a live editor/preview, the font specimen page, automated visual checks or PNG/ZIP export. The documents define the intended behaviour and acceptance criteria; they do not claim these features have already been implemented or tested.
+## Current implementation status
 
-The recommended next engineering step is a shared HTML/CSS slide document for preview and Chromium export, with validated data, real font loading, SVG sanitization, overflow/contrast checks and Sharp image validation. See [Rendering Engine Research](references/rendering-engine-research.md) and [Renderer Implementation Roadmap](quality/renderer-implementation-roadmap.md).
+This branch contains the design-intelligence and workflow specification plus static browser examples and schemas. It is **not yet a production design application**: the adaptive chat state machine, file upload service, editable canvas, real-time placement inspector, deterministic renderer, QR scan validation, print PDF pipeline and automated visual regression suite still need implementation.
 
-## How to use the skill
-
-Give the assistant a topic, a story, a company, a business concept or source material. In Guided mode it should establish the reader outcome, audience and content mode, then show a small number of concrete art-direction choices before writing and rendering. The user can delegate individual choices by saying "you choose"; this should not silently erase preferences already supplied.
-
-For a new carousel, the assistant should:
-1. Understand the brief and the reader's desired outcome.
-2. Research factual claims and separate fact, estimate, interpretation and opinion.
-3. Generate and score distinct creative angles.
-4. Select one coherent art direction using the design-decision engine.
-5. Plan the narrative and slide composition.
-6. Build with live typography, semantic tokens and SVG-first visual assets.
-7. Run the quality gates and report honestly what was inspected and what was not.
+The next priority is to build the brief/asset workflow and a deterministic HTML/CSS + Chromium renderer with hard quality gates. See `quality/renderer-implementation-roadmap.md`.
 
 ## Design philosophy
 
-1. Content determines the composition.
-2. Design is a system: type, colour, surface, imagery, marks and layout must reinforce one another.
-3. Consistency comes from tokens, grid and visual language—not identical slides.
-4. Original SVG is preferred for diagrams, icons, charts, shapes and simple illustrations; raster is reserved for real photographic or painterly information.
-5. A resource being free to download does not make every use or redistribution lawful. Check each asset's terms.
-6. Mobile readability, factual integrity and accessible contrast are hard requirements.
-7. Never shrink text, soften fonts or upscale a low-resolution export to conceal a layout problem.
+- Solve the communication task before choosing the style.
+- Be an expert art director, not a passive template selector.
+- Preserve explicit must-haves; challenge weak choices respectfully.
+- Realism is contextual, not a global texture filter.
+- SVG/live text by default for clean vector information; raster for genuine photographic or painterly content.
+- Distinguish the integrated final design from raw asset redistribution.
+- Separate a beautiful mockup from production-ready artwork.
+- Accessibility, legibility, licensing and output correctness are design requirements.
 
-## Upstream inspiration
+## Upstream references
 
-Open Carrusel remains the primary architecture reference for a chat-first HTML/CSS slide workflow. Other repositories and tools are documented as references, not dependencies to copy wholesale. See the repository audits for trade-offs and licensing notes.
+Open Carrusel remains a useful reference for chat-first HTML/CSS slide composition and preview/export parity. Texturelabs, Grainzilla, ambientCG and Poly Haven inform the material/texture resource layer. These sources are referenced for learning and properly licensed use, not blindly copied into the repository.
