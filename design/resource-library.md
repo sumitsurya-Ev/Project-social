@@ -133,3 +133,43 @@ These are for **inspiration and study**, not asset downloads. Never treat an ima
 6. Prefer CC0, OFL, MIT or ISC assets when suitable; preserve notices where required.
 7. When terms are unclear, use the asset only as visual inspiration and create an original replacement.
 8. Re-check licences before public release. This directory is a discovery aid, not legal advice.
+
+
+## 11. Material, analog and realism-focused resources
+
+These are especially relevant when the requested work needs physical character rather than a generic digital surface.
+
+| Resource | What it offers | Use and licensing caution |
+|---|---|---|
+| [Texturelabs](https://texturelabs.org/) | Large library of photographic and designed textures, print effects, grunge, paper, halftone, ink, overlays, tutorials and Photoshop tools | Its official terms allow textures in many finished creative/commercial projects, including posters, flyers, books, packaging and ads. They prohibit raw redistribution, reselling, texture packs, stock products and distribution inside design templates. Attribution is not required. Use as a source for integrated finished artwork, not as a bundled raw library. [Terms](https://texturelabs.org/terms/). |
+| [Grainzilla](https://grainzilla.com/free-film-grain-download/) | Film grain overlays, VHS noise, film looks, light leaks and frames | Free downloads can be used in unlimited end products, including commercial/client work; source files may not be shared, resold or redistributed. The free 35mm Digital Grain is digitally generated, not a real film scan. [Free downloads and license](https://grainzilla.com/free-film-grain-download/). |
+| [Resource Boy](https://resourceboy.com/) | Photoshop brushes, paper, noise, grain, dust, overlays and mockups | Each item may have its own license and restrictions. Verify the specific download page; do not assume the entire site shares one license. |
+| [Textures.com](https://www.textures.com/) | Photographic materials and surface references | Free-account/download limits and commercial terms can vary by plan and asset. Verify current account and redistribution terms before use. |
+| [Subtle Patterns](https://www.toptal.com/designers/subtlepatterns/) | Repeating seamless textures and patterns | Collection terms and original contributor license should be checked for each pattern; preserve attribution/share-alike obligations where applicable. |
+| [Poly Haven](https://polyhaven.com/license) | CC0 scanned HDRIs, PBR textures and 3D models | CC0 permits commercial use and redistribution without attribution. Other rights (privacy, trademarks, identifiable artwork) may still matter. |
+| [ambientCG](https://docs.ambientcg.com/license/) | CC0 materials, textures, HDRIs and models | CC0 permits copying, modification, distribution and commercial use without asking permission. |
+| [3DTexel](https://3dtexel.com/) | PBR textures and material assets | Check current item-level license, account requirements and reuse terms before integrating. |
+| [Lost and Taken](https://lostandtaken.com/) | Archival-style textures and surface scans | Treat as discovery only unless a current asset-specific license is clearly available. |
+
+**TextureLabs-specific implementation rule:** save the source URL and terms reference with the project. Do not commit TextureLabs raw downloads into this repository, ship them as a downloadable asset pack, or expose them as a competing texture service. Their use should be limited to the final integrated artwork where the terms allow it.
+
+**Grain application note:** Grainzilla recommends starting with Overlay or Soft Light blend modes and assessing at full size; blend mode and opacity should be judged against the actual image and target medium, not copied as a universal numeric preset. See its [grain guidance](https://grainzilla.com/free-film-grain-download/) and Adobe's [blend mode reference](https://helpx.adobe.com/photoshop/desktop/repair-retouch/adjust-light-tone/blending-mode-descriptions.html).
+
+## 12. Open cultural and historical visual archives
+
+These can supply distinctive real visual material—historical objects, type, ornament, archival photography and documentary context. Confirm the rights marker for the exact item; not everything on a museum website is automatically open access.
+
+- [The Metropolitan Museum of Art — Open Access](https://www.metmuseum.org/hubs/open-access): public-domain collection images and data marked CC0. Use the item-level Open Access marker; rights of other parties such as privacy, trademark or publicity may still matter.
+- [Smithsonian Open Access](https://www.si.edu/openaccess): CC0-marked 2D and 3D collection assets; items without the CC0 marker remain subject to their own conditions.
+- [Library of Congress — Free to Use and Reuse](https://www.loc.gov/free-to-use/): curated collections useful for historical posters, prints, photographs and ephemera. Read the rights advisory for each collection/item.
+- [Art Institute of Chicago — Open Access](https://www.artic.edu/open-access): public-domain artworks and data with CC0 where identified.
+
+Use archival material to create a meaningful visual connection or context. Do not add an old photograph simply to make a design look vintage.
+
+## 13. Official standards and production references
+
+- [NN/g — 5 Principles of Visual Design](https://www.nngroup.com/articles/principles-visual-design/): scale, hierarchy, balance, contrast and Gestalt; a useful design reasoning reference.
+- [W3C WCAG 2.2](https://www.w3.org/TR/WCAG22/): digital accessibility, including contrast and use of text alternatives.
+- [Adobe — Produce print-ready PDFs](https://helpx.adobe.com/indesign/desktop/print/print-production-and-file-creation/produce-print-ready-pdf-files.html): provider-specific bleed, output profile, PDF/X preset and preflight guidance.
+- [DENSO WAVE — QR code margin](https://www.qrcode.com/en/howto/code.html/index.html): a QR symbol requires a clear quiet zone four modules wide on all sides.
+
