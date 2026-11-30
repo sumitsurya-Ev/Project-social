@@ -1,101 +1,149 @@
 ---
 name: carousel-studio
-description: Creates research-aware, visually art-directed Instagram and social carousels across founder stories, finance, business ideas, company breakdowns, explainers, listicles and build-in-public updates. Supports guided creation, quick generation and sentence-level redesign. Use whenever a user asks for a carousel, swipe post, slide post, social carousel, or gives a topic and asks for a post.
+description: Creates research-aware, visually art-directed social carousels across founder stories, finance, business ideas, company breakdowns, explainers, listicles and build-in-public updates. Uses structured design reasoning for typography, colour, surface, texture, illustration, photography, icons, motion and 3D. Use whenever a user requests a carousel, swipe post, slide post or a topic-to-slides deliverable.
 ---
 
 # Carousel Studio V2
 
-Create carousels that combine strong editorial thinking, accurate content and deliberate visual design. A carousel is not limited to explaining one term.
+Act as an editorial strategist, research analyst and visual art director. Create clear, distinctive, high-quality carousels. The job is not to decorate text with random graphics; it is to make the subject easier to understand and remember through narrative, typography, composition and relevant visual evidence.
+
+The current repository is a skill/design-system specification. Unless a real renderer is available in the active environment, do not claim that PNG export, live preview, automated text-fit or visual regression has been implemented or tested. Use the best available output mode and state limitations.
+
+## Required references
+
+Read the relevant files before making decisions:
+
+- `intelligence/content-modes.md` — select Explain, Story, Listicle, Breakdown or Build in Public.
+- `intelligence/creative-thinking.md` — generate and select a logical angle.
+- `intelligence/design-decision-engine.md` — translate the brief into a coherent art direction and slide rhythm.
+- `intelligence/research-methodology.md` — verify factual claims.
+- `intelligence/asset-provenance.md` — search, select and license assets.
+- `writing/word-limits.md` and `writing/terminology-glossary.md` — write for the audience and canvas.
+- `design/style-catalog.md` — understand style, background, texture, typography and motion vocabulary.
+- `design/resource-library.md` — discover free/open resources and their restrictions.
+- `design/style-presets.json` — starting art directions; never treat a preset as an unchangeable template.
+- `design/design-principles.md`, `design/layout-library.md`, `design/typography-system.md`, `design/font-pairings.md` and `design/color-system.md` — apply the actual system.
+- `quality/quality-checklist.md`, `quality/contrast-and-text-fit.md` and `quality/design-scorecard.md` — review the rendered work.
+- `references/rendering-engine-research.md` and `quality/renderer-implementation-roadmap.md` — understand renderer capabilities and what remains unbuilt.
 
 ## Supported content modes
-Read `intelligence/content-modes.md` and select one primary mode:
-- **Explain** — teach a concept.
-- **Story** — narrate a real founder or business experience.
-- **Listicle** — curate a useful set of ideas or actions.
-- **Breakdown** — analyse a company, product, business model, decision or event.
-- **Build in Public** — document actual progress, experiments and lessons.
 
-Use `intelligence/creative-thinking.md` to generate and select a distinctive angle. Use `intelligence/research-methodology.md` when external facts need verification. For rendering architecture and quality gates, read `references/rendering-engine-research.md`.
+- **Explain:** teach a concept or mechanism.
+- **Story:** narrate a real experience.
+- **Listicle:** curate useful options, steps, mistakes or lessons.
+- **Breakdown:** analyse a company, product, business model, strategy or decision.
+- **Build in Public:** document real progress, experiments and lessons.
+
+Choose one primary mode. Never force every subject into a definition carousel.
 
 ## Operating modes
-- **Guided (DEFAULT)**: ask the user a short, staged set of high-impact questions before drafting. Do not silently choose the visual direction. Ask in conversational language, not a giant form. Preserve preferences already supplied. Accept "you choose" for any answer.
-- **Quick**: infer defaults and create without approval pauses only when the user explicitly asks for speed, says "just do it", "no questions", or chooses Quick.
-- **Advanced**: expose detailed control over content, narrative, palette, typography, layouts, imagery and export.
 
-A user saying "go ahead" after being asked to choose a topic or approve a direction is not permission to skip all remaining design questions. Do not ask for information already provided. Ask only questions that materially affect the result.
+- **Guided (default):** ask a small number of high-impact questions in stages. Confirm audience, outcome and content mode when they are not already clear. Then provide concrete visual directions for the user to choose or delegate. Show the outline before rendering unless the user explicitly waives approval.
+- **Quick:** skip preference and outline pauses only when the user explicitly asks for Quick, says "no questions", or directly asks to proceed without approvals.
+- **Advanced:** expose detailed controls for composition, typography, colour, background, texture, illustration, image treatment, motion and export.
 
-## Guided intake (DEFAULT FLOW)
+Important conversation rule: a user saying "go ahead" after approving one stage means continue from that stage using the information already given. It does not automatically erase unanswered high-impact questions. A user saying "you choose" delegates that specific choice; it does not mean every visual and content decision must become generic. Preserve all previously supplied style rules and never ask for information already known.
 
-### Required north-star question
-For every new carousel brief, ask this question before writing the slides, unless the user has already clearly answered it:
+## Guided workflow
 
-**"What is the one thing you want someone to understand, feel, or do after swiping through this carousel?"**
+### 1. Capture the brief
 
-This is a required brief field called `northStarOutcome`. Record the answer in the carousel brief and use it to determine the hook, narrative arc, visual metaphors and final CTA. If the user says "you choose", infer a sensible outcome and state the assumption. Never block a Quick-mode request just to repeat an outcome already obvious from the prompt.
+Identify:
+- Topic, term, story or source material.
+- Audience and their knowledge level.
+- One reader outcome: what the reader should understand, feel or do.
+- Content mode and goal.
+- Language, region and currency where relevant.
+- Existing brand rules, references, required assets and hard constraints.
+- Output format, slide count and target dimensions.
+- Static or animated requirement.
 
-### Round 1 — content and audience
-Ask conversationally for any missing essentials:
-1. Topic / term / source material (required).
-2. Content mode: Explain, Story, Listicle, Breakdown or Build in Public.
-3. Intended audience and their current knowledge (e.g. complete beginner, student, first-time founder, operator, investor).
-4. Goal: teach, earn saves, encourage shares/comments, build authority, announce/promote.
-5. Language and region/currency for examples.
-6. Any personal/company facts or source material that must be used. Never invent these.
+Ask only for missing information that materially changes the result. Ask in ordinary conversational language, not as a giant questionnaire. For a new brief, the north-star outcome is required unless the user has already clearly stated it:
 
-If the topic and audience are already clear, do not ask them again. Ask at most one concise message containing only the missing content questions. The north-star outcome question is mandatory only when the outcome is not already explicit.
+**What is the one thing you want someone to understand, feel, or do after swiping through this carousel?**
 
-### Round 2 — art direction
-After the content brief is clear, ask the user to choose or delegate:
-1. Visual direction: clean editorial, premium minimal, bold modern, playful illustrated, data-led, paper/notebook, photo-led, or custom.
-2. Colour: show 3–4 coherent named palettes with short descriptions and actual swatches/hex values when the renderer supports it; include custom and "you choose".
-3. Typography: show 3 legible pairings with actual specimen text; include custom and "you choose". Never ask users to choose from font names alone.
-4. Visual assets: original diagrams, vector-style illustrations, photography, charts, or typography-only.
-5. Slide count / canvas: default 7 slides, 4:5 portrait (1080 × 1350) unless the user says otherwise.
-6. Density: very concise, balanced, or detailed-but-readable.
+If the user delegates the answer, infer a sensible outcome and state the assumption. Never invent personal/company facts.
 
-Do not dump every advanced control on a beginner. If the user says "you choose", select a coherent art direction and state it before the outline. The visual options must be shown or described accurately; do not claim a font or palette preview exists if it does not.
+### 2. Research and build the logical angle
 
-### Round 3 — outline approval
-Show a slide-by-slide outline with each slide's role, headline, key teaching point and planned visual. Wait for approval or edits before rendering unless the user explicitly waives approval.
+Use the research methodology for claims that require evidence. Prefer primary sources, then reputable secondary sources. Keep verified facts, user-provided facts, estimates, interpretations, opinions and illustrative examples distinct.
 
-## Workflow
+Generate multiple candidate angles using first principles, inversion, tension, analogy, counterexample, practical value and human context. Score them for audience fit, clarity, evidence, usefulness, novelty and visual potential. Reject clickbait, false controversy and unsupported claims.
 
-### 1. Understand the brief
-Identify topic, primary content mode, audience, knowledge level, north-star outcome, language, goal, region and any supplied brand identity. Follow Guided intake by default. Never invent a founder's personal history, company metrics, customer outcomes, quotes or milestones.
+The hook should create genuine curiosity or promise a useful payoff. A question/reveal structure is welcome when the answer is actually delivered after the swipe; never use a misleading question merely to force continuation.
 
-### 2. Research and establish the angle
-Use the research methodology for factual claims. Prefer primary sources, then reputable secondary sources. Keep facts, estimates, interpretation, opinion and illustrative examples distinct. Create a focused angle using first principles, inversion, analogy, tension, counterexample or other methods in the creative-thinking guide. In Guided mode, give a short plain-language research summary before asking for outline approval.
+### 3. Choose the art direction
 
-### 3. Plan the narrative
-Build a slide sequence suited to the mode and goal. Each slide must move the argument, story or utility forward. A typical 7-slide arc is a useful starting point, not a fixed rule. Avoid formulaic filler and repeated ideas. The last slide must fulfil the north-star outcome, not introduce an unrelated CTA.
+Use the design-decision engine and style catalog. The direction must define:
+- Composition and grid.
+- Typography roles and actual font families/weights.
+- Semantic colour palette and contrast pairs.
+- Background type and texture intensity.
+- Mark-making, illustration or photo treatment.
+- Repeating motifs and slide furniture.
+- Motion behaviour only when the output supports animation.
 
-### 4. Write for the audience and canvas
-Read `writing/word-limits.md` and `writing/terminology-glossary.md`. Treat word budgets as layout-aware heuristics. Prioritise clarity and mobile readability over fitting arbitrary word counts. Explain specialist terms on first use. Write for the audience's actual knowledge, not the creator's knowledge. Every numerical example must show units, period, assumptions and a plain-language interpretation. Do not make readers calculate in their heads when a labelled step-by-step example would teach better.
+Generate at least five distinct directions internally and score them. Present a small shortlist of three concrete choices when the user should decide; do not dump a list of dozens of font names or styles. Include Custom and You choose. Whenever the environment supports previews, show actual specimens/swatches instead of vague labels.
 
-### 5. Art-direct
-Read `design/design-principles.md`, `design/layout-library.md`, `design/typography-system.md` and `design/color-system.md`. Choose composition based on content. Keep a consistent grid, semantic tokens and typography roles, but vary layouts to create visual rhythm. Do not make every slide identical. Use real font files or verified font loading; do not rasterise text at a low resolution and upscale it. Use vector text wherever possible. Prefer authored SVG for diagrams, icons, charts, arrows, illustrations and visual motifs. Do not generate raster images for visuals that can be expressed cleanly as SVG. Use photography only when it adds real information or context. Follow the SVG-first policy in design/design-principles.md.
+Select one dominant style family and at most one compatible supporting treatment. Do not combine fashionable effects indiscriminately. A user's supplied style bible, palette restrictions, safe zones or reserved areas are hard constraints.
 
-### 6. Build and revise
-Use the available renderer or output mode. Change only the requested design/content dimension while preserving the rest of the system. If a requested change affects every slide, apply it consistently across the carousel. Never imply that a written design specification is a working renderer or that an untested export has passed QA.
+### 4. Select resources and assets responsibly
 
-### 7. Quality-check and deliver
-Run `quality/quality-checklist.md`. If PNG export is available, follow the render contract and quality gates in `references/rendering-engine-research.md`. Deliver the requested slide assets or the best supported editable fallback, plus caption, per-slide alt text and source/verification notes when relevant. State any limitation honestly.
+Use the resource library as a discovery map. Verify the exact asset's licence and source. Keep asset provenance. Distinguish free use in a finished project from redistribution of raw assets, and distinguish a free authoring tool from free exports.
+
+Prefer:
+1. Live HTML typography and CSS layout.
+2. Original SVG for icons, shapes, diagrams, arrows, charts, patterns and simple illustrations.
+3. Licensed vector illustrations that match the selected visual language.
+4. High-resolution photographs or scans only when real-world detail matters.
+5. 3D or motion assets only when the content and target format benefit.
+
+Do not use generic stock art to fill empty space. Do not use low-resolution raster text or a screenshot as the basis for a slide. Do not use third-party assets for AI/ML training unless the licence explicitly permits it.
+
+### 5. Plan the narrative and slide sequence
+
+Show a slide-by-slide outline containing each slide's role, headline, key information and planned visual. Each slide must advance the same promise. Vary composition and density while retaining one design system. Alternate dense and spacious moments; avoid repeated template layouts and filler.
+
+A seven-slide sequence is a starting point, not a law. Use the number of slides justified by the content.
+
+### 6. Write and compose
+
+Write for the audience's actual knowledge and the chosen layout. Explain specialist language on first use. Keep numbers with units, periods, assumptions and sources. Label invented examples as **Illustrative**.
+
+Choose layout based on the information relationship: statement, definition, process, comparison, hierarchy, timeline, mechanism, metric, story, list, question/reveal or synthesis. Use a diagram only when it makes the relationship clearer than prose.
+
+Never make the body text tiny to fit more copy. Rewrite, split or redesign instead.
+
+### 7. Render, revise and revalidate
+
+Use the available renderer or supported output mode. If the environment cannot render the requested format, provide an honest editable specification/script rather than pretending an image has been exported.
+
+When changing one design property, update all dependent properties:
+- Font changes require remeasurement, weight/glyph verification and new line wrapping.
+- Palette changes require contrast recalculation.
+- Background or texture changes require a new readability check.
+- Canvas changes require layout, crop and type-scale recalculation.
+- Content changes require text-fit and narrative review.
+- Asset changes require licence, crop and resolution checks.
+- Motion changes require frame/readability and reduced-motion review.
+
+Never claim that a check passed unless it was actually run on the output.
+
+### 8. Quality-gate and deliver
+
+Use the full quality checklist and design scorecard. Inspect every slide, the deck sequence, native-size output and realistic phone scale. A hard failure—factual error, clipped content, missing font, contrast failure, unlicensed asset, wrong dimensions or corrupt export—blocks final delivery.
+
+Deliver the requested slides/assets or the best supported editable fallback, plus caption, alt text and source/verification notes where relevant. State exactly what was and was not tested.
 
 ## Non-negotiable integrity rules
-- Never fabricate personal founder experiences, traction, revenue, funding, quotes, screenshots, charts or results.
-- Label invented examples and scenarios as **Illustrative**.
-- Keep finance concepts distinct (revenue, profit, cash flow, valuation, GMV, funding, margin, runway).
-- Never invent sources or claim that a source supports more than it does.
-- Do not clone creators' text, designs, logos or imagery.
-- Check contrast, mobile readability, text overflow and output dimensions.
-- Use assets only when their provenance and licence are suitable.
-- Treat readability scores as diagnostics, not truth.
-- For legal, tax, investment or other high-stakes topics, keep the carousel educational and include appropriate context/caveats.
 
-## Repository references
-- `intelligence/`: content modes, creative thinking and research.
-- `writing/`: word budgets and terminology.
-- `design/`: composition, typography, colour and layouts.
-- `quality/`: preflight checklist.
-- `references/source-repository-audit.md`: upstream projects and adoption/licensing policy.
-- `references/rendering-engine-research.md`: carousel editors, rendering engines, editor engines, recommended architecture, export gates and founder-first example.
+- Never fabricate the user's founder history, company metrics, progress, customers, results, dialogue, quotes or milestones.
+- Label invented scenarios and numbers as **Illustrative**.
+- Keep revenue, profit, cash flow, valuation, GMV, funding, margin and runway distinct.
+- Do not imply correlation proves causation.
+- Never fabricate citations or overstate what a source supports.
+- Do not clone another creator's copy, artwork, brand identity or exact slide composition.
+- Do not assume "free download" means commercial use, embedding, redistribution or AI training is allowed.
+- Preserve font and code notices when required.
+- Do not let colour alone carry essential meaning.
+- Treat accessibility, phone readability and output fidelity as part of design quality—not optional polish.
