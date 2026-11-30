@@ -6,7 +6,7 @@ The scorecard is used after an actual render, not as a substitute for one. Score
 |---|---:|---|
 | Message and task fit | 15% | Design solves the intended communication task and the key action is unmistakable. |
 | Hierarchy and typography | 15% | Reading order is clear; type is crisp, loaded, correctly weighted and legible at intended size/distance. |
-| Composition and grid | 15% | Alignment, margins, balance, rhythm, grouping and whitespace are deliberate. |
+| Composition and grid | 15% | Content-aware grid, clear focal point, intentional positive/negative space, spatial grouping, alignment, balance and editorial rhythm are deliberate. |
 | Audience and context fit | 10% | Visual language suits the audience, cultural context and use environment. |
 | Colour and contrast | 10% | Palette is coherent; critical text and controls pass the appropriate contrast requirements. |
 | Asset relevance and craft | 10% | Photography, logos, illustrations, QR codes and graphics are accurate, positioned and technically sound. |
