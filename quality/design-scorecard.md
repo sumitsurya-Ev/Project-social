@@ -1,73 +1,58 @@
 # Visual Quality Scorecard
 
-This scorecard supplements the checklist. It is a review instrument, not a claim that quality can be fully automated.
+The scorecard is used after an actual render, not as a substitute for one. Score each dimension from 0 to 5 and calculate a weighted score.
 
-Score each dimension from 0 to 5 after inspecting the rendered slide at 100% and at realistic phone-feed scale.
-
-| Dimension | Weight | A 5-point result looks like |
+| Dimension | Weight | A 5-point result |
 |---|---:|---|
-| Message clarity | 20% | One primary idea is immediately clear and the slide advances the narrative. |
-| Hierarchy and typography | 20% | Reading order is obvious; fonts are crisp, loaded, correctly weighted and readable on a phone. |
-| Composition and spacing | 15% | Grid, alignment, margins, rhythm and negative space feel deliberate. |
-| Colour and contrast | 15% | Semantic palette is coherent; all text pairings pass the chosen contrast target. |
-| Visual relevance | 10% | Illustrations, charts, photos or metaphors explain or evidence the message rather than decorate it. |
-| Style coherence | 10% | Type, background, texture, imagery and details belong to one art direction. |
-| Craft and output quality | 10% | No blur, pixelation, broken SVG, awkward crop, clipping, overflow or export mismatch. |
+| Message and task fit | 15% | Design solves the intended communication task and the key action is unmistakable. |
+| Hierarchy and typography | 15% | Reading order is clear; type is crisp, loaded, correctly weighted and legible at intended size/distance. |
+| Composition and grid | 15% | Alignment, margins, balance, rhythm, grouping and whitespace are deliberate. |
+| Audience and context fit | 10% | Visual language suits the audience, cultural context and use environment. |
+| Colour and contrast | 10% | Palette is coherent; critical text and controls pass the appropriate contrast requirements. |
+| Asset relevance and craft | 10% | Photography, logos, illustrations, QR codes and graphics are accurate, positioned and technically sound. |
+| Material/texture authenticity | 10% | Surface and process cues are plausible and selective; texture improves the artifact instead of making it noisy. |
+| Production readiness | 10% | Dimensions, bleed, safe area, resolution, colour intent and export format match the delivery requirements. |
+| Distinctiveness | 5% | Design has a purposeful signature without copying or relying on generic effects. |
 
 Weighted score = sum of (dimension score ÷ 5 × dimension weight).
 
+## Artifact-specific adjustment
+
+Some dimensions need harder weighting by use case:
+- Poster/signage: message hierarchy and viewing-distance legibility are critical.
+- Business card: identity, contact accuracy, small-size readability, QR testing and print safety are critical.
+- Editorial: reading comfort, column/baseline rhythm, image captions and text consistency are critical.
+- Social: first-second comprehension, platform crop safety and phone scale are critical.
+- Presentation: one key message per slide, projection contrast and speaker context are critical.
+- Packaging: legal copy, dieline, barcode and colour/finish production are critical.
+
 ## Release thresholds
 
-- **90–100:** excellent; eligible for final after editorial review.
-- **80–89:** strong; fix the weakest visible issues before final.
-- **70–79:** revision required.
-- **Below 70:** redesign the direction or composition; do not polish a weak foundation.
+- 90–100: excellent; final approval eligible.
+- 80–89: strong; fix the weakest visible issue.
+- 70–79: revision required.
+- Below 70: revisit the concept or composition instead of polishing a weak direction.
 
-## Hard failures (score cannot override these)
+## Hard failures
 
-- Any factual error, fabricated metric, quote, source or user experience.
-- Missing font or silent font fallback that changes layout.
-- Text clipped, overlapping or outside the safe area.
-- Text below the selected minimum size without explicit user approval.
-- Contrast failure for essential text.
-- Unlicensed, untraceable or misleading imagery.
-- Wrong canvas dimensions, corrupt export or incorrect slide order.
-- A slide that does not fulfil the deck's central promise.
-
-## Diagnostic questions
-
-### Typography
-- Is the display font expressive without harming legibility?
-- Does body text have enough x-height and open counters?
-- Are line breaks intentional rather than accidental?
-- Do numerals, punctuation, currency symbols and requested language glyphs work?
-- Is there a visible difference between display, heading, body, label and numeric roles?
-
-### Background and texture
-- Is the surface doing a job, or merely making noise?
-- Does texture disappear or become distracting at phone scale?
-- Is any text sitting on top of a noisy area?
-- Are gradients and overlays consistent across the deck?
-
-### Visuals
-- Does the illustration map correctly to the idea?
-- Is perspective, stroke weight and detail level consistent?
-- Does the crop have a focal point?
-- Could one clear diagram replace several decorative objects?
-
-### Deck-level craft
-- Does each slide feel like part of the same work?
-- Are composition and density varied intentionally?
-- Does the first slide create a real question or promise?
-- Does the ending resolve it?
-- Is there a visual rhythm rather than seven near-identical pages?
+Any one of these blocks final delivery:
+- Fabricated or incorrect event/product/business facts.
+- Missing mandatory text, distorted logo or unapproved alteration.
+- Critical text clipped, overlapping or unreadable.
+- QR code altered, blocked or not scan-tested when scannability is required.
+- Missing fonts or silent font substitution that changes layout.
+- Unlicensed/untraceable assets in a commercial deliverable.
+- Wrong dimensions, bleed or file format for the requested production use.
+- Corrupt export, missing pages, incorrect order or wrong side of a card.
+- Mockup presented as print-ready artwork.
+- Texture/visual effects obscure critical content.
 
 ## Review protocol
 
-1. Inspect every exported slide, not just the best-looking slide.
-2. View the full deck as a sequence.
-3. Review at native 1080×1350 (or selected target size).
-4. Review a phone-scale preview.
-5. Compare preview and export.
-6. Record each failed gate and its repair.
-7. Do not claim that a visual review or automated test passed if it was not run.
+1. Inspect every artboard/page/side at native size.
+2. Inspect at realistic use distance or device scale.
+3. Inspect the complete set as a system.
+4. Reopen exported files, not just the editor canvas.
+5. Check assets, fonts and source/licence record.
+6. Record failures and repairs.
+7. Report what was actually tested and what remains a mockup or assumption.
