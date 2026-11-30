@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/schemas/asset-manifest.schema.json",
+  "title": "Design Asset Manifest",
+  "type": "object",
+  "required": ["assetId", "assetType", "role", "integrity", "sourceStatus"],
+  "properties": {
+    "assetId": {"type": "string"},
+    "fileName": {"type": "string"},
+    "assetType": {"type": "string", "enum": ["logo", "portrait", "product-photo", "venue-photo", "sponsor-mark", "qr-code", "illustration", "icon", "reference", "texture", "font", "document", "unknown"]},
+    "role": {"type": "string", "enum": ["must-use", "primary", "supporting", "decorative", "reference-only"]},
+    "priority": {"type": "string", "enum": ["critical", "high", "normal", "optional"]},
+    "integrity": {"type": "string", "enum": ["preserve-exactly", "crop-allowed", "recolour-allowed", "background-removal-allowed", "retouch-allowed", "free-to-edit"]},
+    "sourceStatus": {"type": "string", "enum": ["user-owned", "user-supplied", "licensed", "public-domain", "unknown", "restricted"]},
+    "sourceUrl": {"type": "string", "format": "uri"},
+    "creator": {"type": "string"},
+    "licenseName": {"type": "string"},
+    "licenseUrl": {"type": "string", "format": "uri"},
+    "attributionText": {"type": "string"},
+    "commercialUse": {"type": "string", "enum": ["allowed", "not-allowed", "conditional", "unknown"]},
+    "redistribution": {"type": "string", "enum": ["allowed", "not-allowed", "conditional", "unknown"]},
+    "aiTraining": {"type": "string", "enum": ["allowed", "not-allowed", "conditional", "unknown"]},
+    "placement": {
+      "type": "object",
+      "properties": {
+        "zone": {"type": "string"},
+        "x": {"type": "number", "minimum": 0, "maximum": 1},
+        "y": {"type": "number", "minimum": 0, "maximum": 1},
+        "width": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+        "height": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+        "layer": {"type": "integer"},
+        "locked": {"type": "boolean"}
+      },
+      "required": ["zone", "locked"],
+      "additionalProperties": false
+    },
+    "protectedZones": {"type": "array", "items": {"type": "string"}},
+    "originalFileHash": {"type": "string"},
+    "derivedFrom": {"type": "string"}
+  },
+  "additionalProperties": false
+}
