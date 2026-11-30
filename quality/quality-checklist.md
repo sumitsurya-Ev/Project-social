@@ -24,6 +24,20 @@ Run the checks that apply to the requested artifact and medium. A checklist is n
 - [ ] Golden ratio, rule of thirds or other proportions are used only when helpful, not as mandatory rules.
 - [ ] All important elements are in the correct safe area.
 
+## Spatial composition and positive/negative space
+
+- [ ] Grid and margins were selected from the content relationship and output context, not copied blindly from a preset.
+- [ ] First, second and third reads are clear at realistic viewing size.
+- [ ] One focal point dominates; supporting elements have a clear visual role.
+- [ ] Related text, numbers, units, captions and assets are spatially grouped.
+- [ ] Section gaps communicate stronger separation than within-group gaps.
+- [ ] Shared axes, columns and alignment anchors are consistent.
+- [ ] Open areas are intentional; no accidental holes, trapped gaps, tangencies or near-collisions remain.
+- [ ] No decoration was added merely to fill unused canvas space.
+- [ ] Visual assets fit the assigned region by silhouette, crop, orientation and detail level.
+- [ ] The full deck has a deliberate rhythm of dense and spacious compositions.
+- [ ] The artifact passes a thumbnail / squint check and a realistic target-scale check.
+
 ## Typography
 
 - [ ] Fonts and selected weights actually load; no silent fallback or faux bold.
