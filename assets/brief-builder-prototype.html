@@ -242,7 +242,7 @@ textarea{min-height:85px;resize:vertical}
     board.classList.add(state.route);
     $("wireTitle").textContent=$("message").value.trim()||"Your main message goes here";
     $("wireBrand").textContent=artifact==="business-card"?"YOUR NAME / BRAND":"YOUR BRAND / ORGANIZER";
-    $("zoneDetails").childNodes[2].textContent=$("details").value.trim()||"DATE · TIME · VENUE\nSupporting information";
+    $("detailsCopy").textContent=$("details").value.trim()||"DATE · TIME · VENUE\nSupporting information";
     addChips($("zoneHeader"),"header");addChips($("zoneHero"),"hero");addChips($("zoneDetails"),"details");addChips($("zoneAction"),"action");addChips($("zoneFooter"),"footer");addChips($("zoneFooter"),"sponsor");
     $("zoneHero").querySelectorAll("img.preview-hero").forEach(x=>x.remove());
     const hero=state.assets.find(a=>a.placement==="hero"&&a.url);
