@@ -69,6 +69,8 @@ Create an art-direction specification with:
 - Palette with semantic colour roles and tested contrast pairs.
 - Display, heading, body, label and numeric type roles.
 - Grid, margins, column logic, spacing and alignment.
+- Spatial hierarchy: first/second/third read, focal point, visual zones, counterweight and intentional negative-space shape.
+- Layout density target and planned rhythm across a multi-page artifact.
 - Stroke, corner, shadow and border language.
 - Illustration/photo/diagram rules.
 - Repeating motif and page furniture (folio, section label, progress marker).
@@ -78,7 +80,7 @@ Treat user-provided constraints as hard constraints. Never add an unapproved col
 
 ## 6. Translate content into slide composition
 
-Choose layout by the relationship being explained:
+Before choosing a named layout, follow `design/spatial-composition-system.md` to identify the content relationship, choose a grid, allocate space and locate the focal point. Choose layout by the relationship being explained:
 
 | Content relationship | Preferred composition |
 |---|---|
@@ -96,6 +98,8 @@ Choose layout by the relationship being explained:
 | Synthesis | One strong takeaway and useful next action |
 
 Do not force a diagram when a sentence is simpler. Do not force a chart for tiny or incomparable datasets.
+
+After selecting each slide's layout, run the content-aware layout sequence in `design/spatial-composition-system.md`: measure text with the actual typeface, plan macro zones, place the visual anchor, apply relational spacing, then inspect the shape of both filled and empty space. Compare at least two materially different wireframes when the direction is open-ended.
 
 ## 7. Build a rhythm map
 
