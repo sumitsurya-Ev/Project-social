@@ -57,6 +57,7 @@ intelligence/
   research-methodology.md
 design/
   artifact-catalog.json
+  material-profiles.json
   style-catalog.md
   style-presets.json
   realism-and-materiality.md
@@ -71,12 +72,14 @@ design/
 schemas/
   design-brief.schema.json
   asset-manifest.schema.json
+  design-document.schema.json
 quality/
   quality-checklist.md
   design-scorecard.md
   contrast-and-text-fit.md
   renderer-implementation-roadmap.md
 assets/
+  brief-builder-prototype.html
   font-specimens.html
   style-atlas.html
   slide-template.html
@@ -90,6 +93,7 @@ writing/
 
 ## Browser examples
 
+- `assets/brief-builder-prototype.html`: local interactive Q&A and asset placement prototype. You can choose an artifact, upload local files for preview, assign roles and placements, select a direction, inspect a wireframe and download a JSON brief. Files are not uploaded anywhere; asset data in the JSON is descriptive and does not embed the file bytes.
 - `assets/font-specimens.html`: compare typography specimens.
 - `assets/style-atlas.html`: compare starter art directions.
 - `assets/slide-template.html`: SVG-first 4:5 social-slide example.
@@ -98,7 +102,7 @@ These are static examples, not a connected editing application.
 
 ## Current implementation status
 
-This branch contains the design-intelligence and workflow specification plus static browser examples and schemas. It is **not yet a production design application**: the adaptive chat state machine, file upload service, editable canvas, real-time placement inspector, deterministic renderer, QR scan validation, print PDF pipeline and automated visual regression suite still need implementation.
+This branch contains the design-intelligence and workflow specification, JSON contracts, static browser examples and a local interactive intake/placement prototype. It is **not yet a production design application**: the adaptive AI chat state machine, persistent upload service, editable canvas, connected asset inspector, deterministic renderer, QR scan validation, print PDF pipeline and automated visual regression suite still need implementation.
 
 The next priority is to build the brief/asset workflow and a deterministic HTML/CSS + Chromium renderer with hard quality gates. See `quality/renderer-implementation-roadmap.md`.
 
