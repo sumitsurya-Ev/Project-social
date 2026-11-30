@@ -42,10 +42,18 @@ quality/
   contrast-and-text-fit.md
   design-scorecard.md
   renderer-implementation-roadmap.md
+assets/
+  font-specimens.html
+  style-atlas.html
+  slide-template.html
 references/
   source-repository-audit.md
   rendering-engine-research.md
 ```
+
+## Browser previews
+
+Open `assets/font-specimens.html` to compare real type specimens, `assets/style-atlas.html` to inspect the eight starter art directions, and `assets/slide-template.html` to study the SVG-first 4:5 slide structure. The specimen pages load Google Fonts and need an internet connection. They are static design previews and a starter template—not a live editor or production export engine.
 
 ## Rendering status — read this before using the repo
 
