@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carousel Studio — Font Specimens</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Barlow+Condensed:wght@400;600;700;800&family=Caveat:wght@500;700&family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--paper:#f3efe6;--ink:#20201e;--muted:#69655d;--rule:#d9d1c5;--accent:#d74d36;--panel:#fffdf8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Inter,Arial,sans-serif}
+header{max-width:1200px;margin:auto;padding:52px 28px 30px}
+.eyebrow{font:600 12px/1.2 "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+h1{font:400 clamp(42px,7vw,82px)/.98 "DM Serif Display",serif;letter-spacing:-.04em;margin:16px 0}
+header p{max-width:680px;color:var(--muted);font-size:17px}
+.notice{border-left:3px solid var(--accent);padding:10px 14px;margin-top:22px;background:#fff9ef;max-width:900px;font-size:13px}
+main{max-width:1200px;margin:auto;padding:0 28px 70px}
+.section-title{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--rule);padding:22px 0 10px;margin-top:22px}
+.section-title h2{font:600 13px "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;margin:0}
+.section-title span{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.specimen{background:var(--panel);border:1px solid var(--rule);padding:22px;border-radius:10px;min-width:0}
+.meta{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:20px}
+.name{font:600 12px "IBM Plex Mono",monospace}
+.role{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.sample{font-size:clamp(27px,4vw,45px);line-height:1.02;letter-spacing:-.035em;margin:0 0 12px;overflow-wrap:anywhere}
+.subsample{font-size:15px;color:var(--muted);line-height:1.55;margin:0}
+.inter{font-family:Inter,sans-serif}.space{font-family:"Space Grotesk",sans-serif}.manrope{font-family:Manrope,sans-serif}.dmserif{font-family:"DM Serif Display",serif}.fraunces{font-family:Fraunces,serif}.archivo{font-family:"Archivo Black",sans-serif}.barlow{font-family:"Barlow Condensed",sans-serif}.caveat{font-family:Caveat,cursive}.mono{font-family:"IBM Plex Mono",monospace}.playfair{font-family:"Playfair Display",serif}.devanagari{font-family:"Noto Sans Devanagari",sans-serif}
+.pairing{display:grid;grid-template-columns:1fr 1fr;gap:18px}.pairing .sample{font-size:32px}.pairing .subsample{font-size:15px}
+footer{max-width:1200px;margin:auto;padding:0 28px 50px;color:var(--muted);font-size:12px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.pairing{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Carousel Studio / Type Lab</div>
+  <h1>Choose the voice.<br>Then test the reading.</h1>
+  <p>A visual specimen sheet for comparing expressive display faces, readable text faces, handwritten accents and technical labels. Font appearance is only the first test: always check the actual slide copy, weight, numerals and language glyphs.</p>
+  <div class="notice"><strong>Preview note:</strong> Fonts load from Google Fonts and require an internet connection. The exact font licence varies by family. Before production, verify the family licence and use a local/embedded font file in the renderer; never rely on a silent fallback.</div>
+</header>
+<main>
+  <div class="section-title"><h2>Display and headline candidates</h2><span>Short copy only</span></div>
+  <div class="grid">
+    <article class="specimen"><div class="meta"><span class="name">DM Serif Display</span><span class="role">Editorial serif</span></div><p class="sample dmserif">The work behind the win.</p><p class="subsample inter">Best for narrative hooks and magazine-like statements. Pair with a calm sans-serif body.</p></article>
+    <article class="specimen"><div class="meta"><span class="name">Space Grotesk</span><span class="role">Modern grotesk</span></div><p class="sample space">Make the model make sense.</p><p class="subsample inter">A contemporary, technical voice for systems, products and founder education.</p></article>
+    <article class="specimen"><div class="meta"><span class="name">Fraunces</span><span class="role">Expressive serif</span></div><p class="sample fraunces">A better question changes everything.</p><p class="subsample inter">Warm and characterful. Use for short headlines, not every text role.</p></article>
+    <article class="specimen"><div class="meta"><span class="name">Archivo Black</span><span class="role">Heavy display</span></div><p class="sample archivo">LESS NOISE. MORE SIGNAL.</p><p class="subsample inter">Strong for compact, high-impact phrases. Watch long words and dense uppercase lines.</p></article>
+    <article class="specimen"><div class="meta"><span class="name">Barlow Condensed</span><span class="role">Condensed sans</span></div><p class="sample barlow">THE NEXT MOVE IS A DECISION.</p><p class="subsample inter">Useful when a bold vertical rhythm or poster-like headline is needed.</p></article>
+    <article class="specimen"><div class="meta"><span class="name">Playfair Display</span><span class="role">High-contrast serif</span></div><p class="sample playfair">Build with your eyes open.</p><p class="subsample inter">Editorial and formal. Check thin strokes at small sizes and on textured backgrounds.</p></article>
+  </div>
+  <div class="section-title"><h2>Body and information faces</h2><span>Test paragraphs and figures</span></div>
+  <div class="grid">
+    <article class="specimen"><div class="meta"><span class="name">Inter</span><span class="role">Neutral sans</span></div><p class="sample inter">Clarity beats decoration.</p><p class="subsample inter">Runway is the estimated time a company can continue operating before it runs out of available cash, based on its current cash burn. The number is useful only when its assumptions and period are visible.</p></article>
+    <article class="specimen"><div class="meta"><span class="name">DM Sans</span><span class="role">Humanist sans</span></div><p class="sample" style="font-family:'DM Sans',sans-serif">Explain it like a person.</p><p class="subsample" style="font-family:'DM Sans',sans-serif">A friendly, neutral reading face for supporting explanations, captions and accessible body copy.</p></article>
+    <article class="specimen"><div class="meta"><span class="name">Manrope</span><span class="role">Geometric sans</span></div><p class="sample manrope">Numbers need context.</p><p class="subsample manrope">₹12 lakh cash ÷ ₹2 lakh monthly net burn = 6 months of simple runway. Label the period and assumptions; do not present the estimate as a guarantee.</p></article>
+    <article class="specimen"><div class="meta"><span class="name">IBM Plex Mono</span><span class="role">Monospace label</span></div><p class="sample mono">01 / INPUT → OUTPUT</p><p class="subsample mono">USE FOR DATA LABELS, FILE NAMES, SHORT METRICS AND TECHNICAL CALLOUTS. NOT THE DEFAULT FOR LONG BODY COPY.</p></article>
+  </div>
+  <div class="section-title"><h2>Handwritten accent</h2><span>Use as a note, not a reading system</span></div>
+  <div class="grid">
+    <article class="specimen"><div class="meta"><span class="name">Caveat</span><span class="role">Handwritten accent</span></div><p class="sample caveat">Wait — what does that really mean?</p><p class="subsample inter">Useful for one annotation, margin note or human emphasis. Keep paragraphs in a readable text face.</p></article>
+    <article class="specimen"><div class="meta"><span class="name">Noto Sans Devanagari</span><span class="role">Language specimen</span></div><p class="sample devanagari">व्यवसाय कैसे काम करता है?</p><p class="subsample inter">Check every requested script, conjunct, currency symbol and punctuation mark with the actual font used by the export.</p></article>
+  </div>
+  <div class="section-title"><h2>Pairing examples</h2><span>Compare roles, not names alone</span></div>
+  <div class="grid">
+    <article class="specimen"><div class="meta"><span class="name">Editorial</span><span class="role">DM Serif Display + Inter</span></div><div class="pairing"><p class="sample dmserif">The hidden cost of growth.</p><p class="subsample inter">Growth can create pressure on cash, operations and people. The headline carries emotion; the body explains the mechanism.</p></div></article>
+    <article class="specimen"><div class="meta"><span class="name">Modern founder</span><span class="role">Space Grotesk + Inter</span></div><div class="pairing"><p class="sample space">Build a repeatable system.</p><p class="subsample inter">A useful system makes the next decision easier to see, test and improve.</p></div></article>
+    <article class="specimen"><div class="meta"><span class="name">Warm human</span><span class="role">Fraunces + DM Sans</span></div><div class="pairing"><p class="sample fraunces">Start with a real question.</p><p class="subsample" style="font-family:'DM Sans',sans-serif">A warmer voice can make complex subjects approachable without sacrificing accuracy or structure.</p></div></article>
+    <article class="specimen"><div class="meta"><span class="name">Finance clarity</span><span class="role">Manrope + IBM Plex Mono</span></div><div class="pairing"><p class="sample manrope">6 months of runway.</p><p class="subsample mono">CASH / NET BURN / TIME PERIOD<br>Label every unit and assumption.</p></div></article>
+  </div>
+</main>
+<footer>Carousel Studio specimen sheet. This page is a visual comparison aid, not a font licence. Verify all font files, weights, glyph coverage and embedding rights before production.</footer>
+</body>
+</html>
