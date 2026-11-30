@@ -1,86 +1,97 @@
-# Carousel Quality Checklist
+# Quality Checklist — All Visual Artifacts
 
-Run before every preview and final export. A checklist item is not a pass merely because the author intended it; inspect the rendered output.
+Run the checks that apply to the requested artifact and medium. A checklist is not a pass simply because the author intended it; inspect the actual render or exported file.
 
-## Content and audience
-- [ ] One clear promise and one primary content mode.
-- [ ] Audience knowledge level is explicit; explanations do not assume expertise the audience does not have.
-- [ ] Each slide advances the narrative and adds a new piece of value.
-- [ ] No invented user experiences, numbers, quotes or results.
-- [ ] Factual claims have traceable sources.
-- [ ] Estimates and illustrative examples are labelled.
-- [ ] Terminology is accurate and explained on first use.
-- [ ] Finance and business metrics are not conflated.
-- [ ] Every worked example shows inputs, units, time period and assumptions.
-- [ ] The reader is told what the result means in plain language; no unexplained arithmetic jumps.
-- [ ] CTA resolves the promise and is not misleading.
+## Brief and communication
 
-## Writing
-- [ ] Hook is specific and relevant to the intended audience.
-- [ ] One primary idea per slide.
-- [ ] Word budget suits the actual layout; do not force a fixed word count.
-- [ ] No unexplained acronyms or avoidable jargon.
-- [ ] Grammar, spelling, punctuation and numerals checked.
-- [ ] Long or difficult ideas are split into steps rather than shrunk into tiny text.
-- [ ] Readability score, if used, is treated as a warning signal—not a pass/fail truth.
+- [ ] Artifact type, audience, purpose and desired action are explicit.
+- [ ] One primary message or task leads the design.
+- [ ] Mandatory text, dates, names, prices, contact details and legal copy are exact.
+- [ ] No invented sponsor, company, event, venue, customer, product or personal details.
+- [ ] Reading order matches the communication task.
+- [ ] CTA or next action is clear where needed.
+- [ ] Content density suits the artifact and viewing distance.
 
-## Typography and rendering
-- [ ] Text remains crisp at native export size; text is rendered as vector/type where possible, not a low-resolution bitmap enlarged later.
-- [ ] Fonts actually load and the chosen weights exist; no silent fallback or faux bold.
-- [ ] Font supports all glyphs, punctuation and numerals used in the requested language.
-- [ ] Display, heading, body, label and numeric roles are visually distinct.
-- [ ] Body copy is comfortably readable on a phone at normal viewing distance.
-- [ ] Longest headline and densest slide have been tested, not just the easiest slide.
-- [ ] No awkward orphan words, cramped leading, clipped glyphs or line collisions.
-- [ ] Type size is never reduced to rescue an overloaded slide; edit or redesign the content instead.
+## Hierarchy, composition and grid
 
-## Colour and contrast
-- [ ] Palette has a deliberate mood and semantic roles, not a collection of unrelated bright colours.
-- [ ] Foreground/background contrast is calculated for every text pairing after overlays and opacity.
-- [ ] Normal text meets at least WCAG 2.2 AA 4.5:1; large text meets 3:1. Prefer higher contrast for small mobile text.
-- [ ] Accent colours are used sparingly and consistently.
-- [ ] Status and chart meanings do not rely on colour alone.
-- [ ] Text over imagery has a tested overlay or solid backing panel.
+- [ ] The first, second and third reads are obvious.
+- [ ] Headline, image, details, logo and CTA have appropriate relative importance.
+- [ ] Related information is grouped; unrelated information is separated.
+- [ ] Alignment, columns, margins, baseline or modular grid are consistent.
+- [ ] Balance and visual weight are intentional; asymmetry has an anchor.
+- [ ] Whitespace is purposeful and not filled with meaningless decoration.
+- [ ] Repetition creates identity while composition changes where content requires.
+- [ ] Golden ratio, rule of thirds or other proportions are used only when helpful, not as mandatory rules.
+- [ ] All important elements are in the correct safe area.
 
-## Layout and composition
-- [ ] Correct canvas ratio and export dimensions.
-- [ ] Consistent safe area, grid, alignment, spacing scale and footer placement.
-- [ ] Layout variation supports the story; slides are not seven copies of one template.
-- [ ] Each slide has one clear focal point.
-- [ ] Whitespace is intentional; important content is neither cramped nor stranded in excessive empty space.
-- [ ] Diagrams and charts explain a relationship that would be harder to understand in prose.
-- [ ] Labels, legends, units, axes, periods and sources are legible and present where needed.
-- [ ] No text overflow, clipping, unintended overlap or footer collisions.
-- [ ] Images and diagrams are relevant, licensed and not misleading.
+## Typography
 
-## Small-screen visual preflight
-- [ ] Inspect every slide at full size and at a realistic phone-feed scale (approximately 25–33% of 1080 px width).
-- [ ] At phone scale, the hook, key point, figures and labels can be read without zooming.
-- [ ] Review the whole carousel as a sequence for rhythm, repetition and abrupt visual changes.
-- [ ] Check the exported PNG/JPEG files—not only the source canvas or browser preview.
-- [ ] Reopen the exported files and verify sharpness, colours, order and dimensions.
+- [ ] Fonts and selected weights actually load; no silent fallback or faux bold.
+- [ ] Font supports all requested scripts, punctuation, numerals and symbols.
+- [ ] Display, heading, body, label and numeric roles have clear hierarchy.
+- [ ] Line lengths, kerning, leading and word breaks are intentional.
+- [ ] Text is crisp at the final output scale; live text/vector is preferred over rasterized type.
+- [ ] Body copy is readable at the actual use distance.
+- [ ] Type is not squeezed, distorted or reduced to hide overflow.
 
-## Guided workflow
-- [ ] Guided mode is the default unless the user explicitly chooses Quick or asks for no questions.
-- [ ] User has been asked about audience, goal and visual direction when those details are not already known.
-- [ ] User has seen meaningful visual choices (not just a list of font names or vague colour labels).
-- [ ] Slide outline and planned visuals have been approved unless approval was explicitly waived.
-- [ ] User choices are preserved consistently across all slides.
+## Colour, contrast and accessibility
 
-## Delivery
-- [ ] Slides numbered correctly where numbering is used.
-- [ ] Exported files open and are in the requested order.
-- [ ] Caption and per-slide alt text are included when requested.
-- [ ] Sources / verification note included where claims need support.
-- [ ] User identity placeholders are clearly marked for replacement.
-- [ ] Report exactly what was and was not tested; never claim a visual QA pass without inspecting the exports.
+- [ ] Palette has semantic roles rather than unrelated swatches.
+- [ ] Critical text/background pairs pass the appropriate digital contrast threshold.
+- [ ] Text over photographs/textures has a tested panel or scrim.
+- [ ] Meaning is not communicated through colour alone.
+- [ ] Cultural context, language, directionality, symbols and colour meanings are considered where relevant.
+- [ ] No essential type is lost in a texture, gradient or image.
 
-## SVG and asset checks
-- [ ] Vector graphics are SVG/HTML where appropriate, not low-resolution raster substitutes.
-- [ ] SVG has a viewBox and scales cleanly at target dimensions.
-- [ ] SVG is sanitized: no script, event handlers, unsafe external links or embedded active content.
-- [ ] Essential labels remain live text or accessible SVG text.
-- [ ] Decorative SVGs are marked as decorative; meaningful graphics have suitable accessible descriptions.
-- [ ] SVG strokes, fills and colours use the deck's design tokens.
-- [ ] Raster photos are genuinely needed, high-resolution and sourced/licensed appropriately.
-- [ ] Every SVG is inspected in the same Chromium renderer used for export.
+## Images, assets and realism
+
+- [ ] Every photo, illustration, icon, logo, chart and texture has a job.
+- [ ] Asset source, creator and rights/license status are recorded.
+- [ ] User-supplied logo/photo is not altered beyond the permission given.
+- [ ] Images are high enough resolution for their actual placed size.
+- [ ] Crop, perspective, light direction and shadows are coherent.
+- [ ] Illustration styles, stroke weights and dimensionality are consistent.
+- [ ] Texture is optional and contextually justified; level 0/no texture is valid.
+- [ ] Texture intensity and location do not damage type, logos or QR codes.
+- [ ] Physical effects (folds, shadows, print wear, foil, emboss) have plausible geometry and are not presented as production separations unless created as such.
+- [ ] No fake pseudo-text, made-up marks, random gradients, meaningless badges or generic AI-style filler.
+
+## Uploaded assets and placement
+
+- [ ] Each uploaded asset has a confirmed role and priority.
+- [ ] Crop/contain/cover and modification permissions are respected.
+- [ ] Placement plan matches the hierarchy and user's locked zones.
+- [ ] Logo proportions and clear space are protected.
+- [ ] QR payload is confirmed; four-module quiet zone is present; final output is scan-tested when required.
+- [ ] Sponsor/partner marks are secondary unless the brief says otherwise.
+- [ ] Original assets remain unchanged; edits use derived copies.
+
+## Print-specific checks (only for print)
+
+- [ ] Trim size, orientation and number of sides/pages match the printer specification.
+- [ ] Bleed and safe margins match the printer, not an assumed universal value.
+- [ ] Effective image resolution is appropriate at final physical size.
+- [ ] Colour profile, output intent and PDF/X preset match the print provider.
+- [ ] Fonts and linked images are embedded/packaged as the printer requires.
+- [ ] Dieline, fold, varnish, foil, white ink, spot colour or other finish instructions are correctly separated when applicable.
+- [ ] Crop marks are included only when requested.
+- [ ] A proof is reviewed; screen RGB is not treated as a guarantee of printed CMYK appearance.
+
+## Digital / presentation / motion-specific checks
+
+- [ ] Dimensions and platform crop/safe zones are correct.
+- [ ] Design remains legible on the target device or projection surface.
+- [ ] File format, compression, transparency and colour space are appropriate.
+- [ ] Animation timing does not obscure information; reduced-motion behaviour is considered where applicable.
+- [ ] Motion's final frame is composed deliberately, not left in a transient state.
+- [ ] Video or animated output is not confused with a static PNG preview.
+
+## Export and approval
+
+- [ ] The user has approved the art direction and wireframe where required.
+- [ ] Locked constraints remain unchanged after revisions.
+- [ ] Every artboard/page/side is inspected at native size and realistic viewing size.
+- [ ] Exported files are reopened and checked, not only the editor canvas.
+- [ ] Output order, dimensions, naming and file integrity are correct.
+- [ ] Mockup/presentation render is clearly distinguished from production-ready artwork.
+- [ ] The final report says what was actually tested and what remains assumed/unverified.
