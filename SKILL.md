@@ -18,6 +18,7 @@ Read the relevant modules for each request:
 - `intelligence/reference-analysis.md` — deconstruct references into an original visual direction.
 - `intelligence/content-modes.md` and `intelligence/creative-thinking.md` — narrative, logic and audience.
 - `intelligence/design-decision-engine.md` — evaluate and select art direction.
+- `design/spatial-composition-system.md` — compose the whole canvas, allocate positive/negative space, choose grids, select spatially appropriate visual anchors and run spatial quality gates.
 - `intelligence/asset-provenance.md` — sources, licenses and reuse permissions.
 - `design/artifact-catalog.json` — artifact families and starting dimensions.
 - `design/material-profiles.json` — optional process/material treatments with protected layers.
@@ -40,11 +41,13 @@ The browser examples under `assets/` are previews/prototypes. Do not claim that 
 3. Preserve every explicit must-have, brand rule and locked asset. Ask before changing a material identity choice.
 4. The agent may choose routine design details for the user so they do not need to know font names, grid mathematics or print terminology.
 5. Ask progressive, conditional questions. Never make users complete a giant questionnaire.
-6. Show a low-fidelity wireframe and explain asset placement before final polish when layout/placement is material.
-7. Authenticity is contextual. Texture is optional; clean design is equally valid.
-8. Keep finished artwork, mockup preview and production-ready file clearly distinct.
-9. Never invent facts, logos, products, sponsors, quotes, addresses, QR destinations or personal experience.
-10. Never claim checks have passed unless they were actually run against the output.
+6. Treat space as an active design material: plan grids, visual zones, relationships, focal point, positive/negative space and reading rhythm before placing elements.
+7. Show a low-fidelity wireframe and explain asset placement before final polish when layout/placement is material.
+8. Match every visual asset to the meaning, silhouette, detail level and space available; do not fill gaps with decoration.
+9. Authenticity is contextual. Texture is optional; clean design is equally valid.
+10. Keep finished artwork, mockup preview and production-ready file clearly distinct.
+11. Never invent facts, logos, products, sponsors, quotes, addresses, QR destinations or personal experience.
+12. Never claim checks have passed unless they were actually run against the output.
 
 ## Scope
 
@@ -99,13 +102,13 @@ Respectfully challenge user requests that would make information unclear, damage
 
 ### Stage 6 — Wireframe and placement approval
 
-Build a low-fidelity wireframe using the correct canvas ratio, margins, safe area and bleed where relevant. Place labelled boxes for headline, hero, body, event details, logo, sponsor strip, CTA and QR as required. Explain the eye path and visual hierarchy.
+Build a low-fidelity wireframe using the spatial-composition system: select the grid from the content relationship; establish outer margins and shared axes; allocate primary, secondary and utility zones; mark both occupied and intentionally open areas; place the focal point and counterweight; then position assets and labels. Explain the eye path, grouping and visual hierarchy. Do not use fixed coordinates as a substitute for content-aware composition.
 
 Show one recommended wireframe first. Let users approve, ask for an alternative, move/lock an element or delegate placement. Do not ask users to position every object if the art director can make a sensible proposal.
 
 ### Stage 7 — Final composition
 
-Create the design from a structured document. Use live typography, vector shapes and original SVG for diagrams, icons, marks and illustrations. Use raster imagery for real photographic or painterly information. Use textures only where a plausible material process supports the intent.
+Create the design from a structured document. Apply `design/spatial-composition-system.md` before final placement: content relationship → grid → zones → focal point → asset selection → relational spacing → text reflow → spatial inspection. Measure actual text with the chosen font and weights. Use live typography, vector shapes and original SVG for diagrams, icons, marks and illustrations. Use raster imagery for real photographic or painterly information. Use textures only where a plausible material process supports the intent. Never force every slide into one fixed skeleton.
 
 Texture is not a mandatory "humanizing" effect. A clean, sharply typeset design may be the most authentic solution. Keep important text, logos and QR zones crisp and protected.
 
