@@ -1,0 +1,110 @@
+{
+  "schemaVersion": "1.0",
+  "note": "Art-direction starting points, not automatic templates. Verify font availability, language glyph coverage, contrast and rendered layout before export.",
+  "presets": [
+    {
+      "id": "swiss-editorial",
+      "name": "Swiss Editorial",
+      "family": "swiss",
+      "composition": "strict-grid-asymmetric",
+      "palette": { "background": "#F4F2EC", "surface": "#FFFFFF", "text": "#171717", "mutedText": "#5C5C58", "accent": "#E33D32", "accentText": "#FFFFFF", "border": "#D6D2C9" },
+      "type": { "display": "Space Grotesk", "body": "Inter", "label": "IBM Plex Mono" },
+      "surface": { "base": "solid-paper", "texture": "none", "textureIntensity": 0 },
+      "motifs": ["grid", "folio", "hairline-rule", "oversized-index"],
+      "imageTreatment": "minimal-crop-or-none",
+      "motion": "none",
+      "constraints": ["strict-alignment", "one-accent-colour", "generous-whitespace"]
+    },
+    {
+      "id": "dark-editorial",
+      "name": "Dark Editorial",
+      "family": "editorial",
+      "composition": "large-type-and-image-tension",
+      "palette": { "background": "#111315", "surface": "#202326", "text": "#F5F1E8", "mutedText": "#B8B6B0", "accent": "#E95A3C", "accentText": "#111315", "border": "#414548" },
+      "type": { "display": "DM Serif Display", "body": "Inter", "label": "IBM Plex Mono" },
+      "surface": { "base": "dark-solid", "texture": "subtle-film-grain", "textureIntensity": 1 },
+      "motifs": ["editorial-caption", "thin-progress-line", "large-number"],
+      "imageTreatment": "monochrome-or-muted-photo-with-scrim",
+      "motion": "none",
+      "constraints": ["high-contrast-type", "no-generic-stock", "one-focal-point"]
+    },
+    {
+      "id": "risograph-paper",
+      "name": "Risograph Paper",
+      "family": "printmaking",
+      "composition": "bold-print-blocks-with-open-space",
+      "palette": { "background": "#F3EAD7", "surface": "#FFF8E9", "text": "#1E1B18", "mutedText": "#49423A", "accent": "#E8472B", "accentAlt": "#1F5C6B", "highlight": "#F2B632", "accentText": "#FFFFFF", "border": "#CBBFA9" },
+      "type": { "display": "Archivo Black", "body": "DM Sans", "label": "IBM Plex Mono" },
+      "surface": { "base": "warm-paper", "texture": "paper-fibre-halftone", "textureIntensity": 2 },
+      "motifs": ["misregistered-ink", "halftone-dot", "hand-drawn-arrow", "numbered-folio"],
+      "imageTreatment": "two-or-three-ink-duotone",
+      "motion": "none",
+      "constraints": ["limited-spot-colours", "crisp-live-text", "no-extra-palette-colours"]
+    },
+    {
+      "id": "paper-workshop",
+      "name": "Paper Workshop",
+      "family": "tactile-collage",
+      "composition": "layered-cutouts-and-notes",
+      "palette": { "background": "#EFE8DC", "surface": "#FFFDF7", "text": "#24211D", "mutedText": "#645F58", "accent": "#C65B3D", "accentAlt": "#3D6970", "accentText": "#FFFFFF", "border": "#D3C9BA" },
+      "type": { "display": "Fraunces", "body": "DM Sans", "label": "IBM Plex Mono" },
+      "surface": { "base": "recycled-paper", "texture": "paper-fibre-and-torn-edge", "textureIntensity": 2 },
+      "motifs": ["tape", "paper-label", "pencil-arrow", "cutout-shape"],
+      "imageTreatment": "layered-paper-collage",
+      "motion": "none",
+      "constraints": ["physical-depth-kept-subtle", "body-text-on-calm-panels", "no-random-stickers"]
+    },
+    {
+      "id": "hand-drawn-notes",
+      "name": "Hand-Drawn Notes",
+      "family": "hand-drawn",
+      "composition": "notebook-annotations",
+      "palette": { "background": "#F6F1E6", "surface": "#FFFCF5", "text": "#22201C", "mutedText": "#625E55", "accent": "#C84B38", "accentAlt": "#386B76", "accentText": "#FFFFFF", "border": "#D8D0C1" },
+      "type": { "display": "Fraunces", "body": "Inter", "label": "IBM Plex Mono", "handAccent": "Caveat" },
+      "surface": { "base": "notebook-paper", "texture": "light-paper-grain", "textureIntensity": 1 },
+      "motifs": ["ink-contour", "margin-note", "hand-drawn-arrow", "numbered-step"],
+      "imageTreatment": "simple-original-line-art",
+      "motion": "draw-on-optional",
+      "constraints": ["handwriting-is-accent-only", "consistent-line-weight", "no-script-body-copy"]
+    },
+    {
+      "id": "data-lab",
+      "name": "Data Lab",
+      "family": "technical-data",
+      "composition": "metric-led-modular-grid",
+      "palette": { "background": "#F1F5F7", "surface": "#FFFFFF", "text": "#13242D", "mutedText": "#52636B", "accent": "#176B87", "accentAlt": "#D58D26", "accentText": "#FFFFFF", "border": "#CFDCE1" },
+      "type": { "display": "Manrope", "body": "Source Sans 3", "label": "IBM Plex Mono" },
+      "surface": { "base": "clean-light", "texture": "fine-grid", "textureIntensity": 1 },
+      "motifs": ["axis-label", "metric-callout", "data-line", "source-note"],
+      "imageTreatment": "verified-chart-or-diagram",
+      "motion": "data-build-optional",
+      "constraints": ["units-always-visible", "no-fake-precision", "source-on-evidence-slides"]
+    },
+    {
+      "id": "photo-documentary",
+      "name": "Photo Documentary",
+      "family": "photo-editorial",
+      "composition": "full-image-with-readable-type-panels",
+      "palette": { "background": "#171A1D", "surface": "#F4F0E8", "text": "#F8F5EF", "mutedText": "#D0CBC2", "accent": "#E8B75C", "accentText": "#171A1D", "border": "#55585A" },
+      "type": { "display": "DM Serif Display", "body": "Inter", "label": "IBM Plex Mono" },
+      "surface": { "base": "photographic", "texture": "natural-image-grain", "textureIntensity": 1 },
+      "motifs": ["image-caption", "location-or-context-label", "thin-rule"],
+      "imageTreatment": "high-resolution-crop-with-tested-scrim",
+      "motion": "subtle-parallax-optional",
+      "constraints": ["image-must-add-context", "no-text-on-busy-regions", "source-record-required"]
+    },
+    {
+      "id": "neo-brutalist",
+      "name": "Neo-Brutalist",
+      "family": "brutalist",
+      "composition": "hard-panels-offset-blocks-oversized-type",
+      "palette": { "background": "#F5F0E4", "surface": "#FFFFFF", "text": "#151515", "mutedText": "#45413A", "accent": "#FF5B35", "accentAlt": "#C7E64A", "accentText": "#151515", "border": "#151515" },
+      "type": { "display": "Archivo Black", "body": "Space Grotesk", "label": "IBM Plex Mono" },
+      "surface": { "base": "flat-colour", "texture": "none", "textureIntensity": 0 },
+      "motifs": ["hard-shadow", "thick-border", "offset-panel", "large-number"],
+      "imageTreatment": "flat-vector-or-none",
+      "motion": "kinetic-type-optional",
+      "constraints": ["limit-accent-colours", "consistent-border-weight", "keep-copy-short"]
+    }
+  ]
+}

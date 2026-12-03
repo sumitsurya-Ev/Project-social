@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Visual Design Studio — Brief Builder Prototype</title>
+<style>
+:root{--bg:#f3f0e9;--paper:#fffdf8;--ink:#25231f;--muted:#777168;--line:#ded8cc;--accent:#b44d36;--accent-soft:#f6e6df;--green:#365f4e;--radius:16px;--shadow:0 12px 36px rgba(39,31,22,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.top{max-width:1440px;margin:auto;padding:30px 28px 14px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font:700 12px/1.2 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}.pill{border:1px solid var(--line);padding:7px 11px;border-radius:99px;color:var(--muted);font:11px ui-monospace,monospace}
+h1{font:500 clamp(34px,4.5vw,58px)/.98 Georgia,serif;letter-spacing:-.04em;margin:12px 0 10px}.intro{color:var(--muted);max-width:760px;margin:0}
+.shell{max-width:1440px;margin:auto;padding:18px 28px 60px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 20px}
+.step{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:rgba(255,253,248,.55);display:flex;gap:10px;align-items:center;color:var(--muted)}
+.step b{width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:#e6e0d5;color:var(--ink);font:600 11px ui-monospace,monospace}
+.step.active{background:var(--paper);border-color:#b5a99a;color:var(--ink);box-shadow:var(--shadow)}.step.active b{background:var(--ink);color:white}
+.layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(360px,.95fr);gap:18px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.panel h2{font:600 19px Georgia,serif;margin:0 0 5px}.sub{color:var(--muted);font-size:13px;margin:0 0 18px}
+.group{margin:17px 0}.group label,.label{display:block;font-weight:650;font-size:12px;margin-bottom:7px}.hint{font-size:11px;color:var(--muted);margin-top:5px}
+input[type=text],textarea,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:9px;background:#fffefa;color:var(--ink);outline:none}
+input:focus,textarea:focus,select:focus{border-color:#8e7665;box-shadow:0 0 0 3px rgba(180,77,54,.09)}
+textarea{min-height:85px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.choice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.choice{border:1px solid var(--line);border-radius:10px;background:#fffefa;padding:11px;text-align:left;min-height:68px}
+.choice strong{display:block;font-size:12px}.choice small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.choice.selected{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
+.actions{display:flex;gap:9px;justify-content:space-between;align-items:center;margin-top:20px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);border-radius:9px;background:#fffefa;padding:10px 14px;font-weight:650;font-size:12px}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:white}.btn.accent{background:var(--accent);color:white;border-color:var(--accent)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.upload{border:1.5px dashed #bdb4a7;background:#faf7f0;padding:22px;border-radius:12px;text-align:center}
+.upload input{display:block;max-width:100%;margin:12px auto 0}
+.asset-list{display:grid;gap:10px;margin-top:13px}
+.asset{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;border:1px solid var(--line);border-radius:12px;padding:10px}
+.thumb{width:76px;height:76px;border-radius:8px;background:#eae5da;display:grid;place-items:center;overflow:hidden;color:var(--muted);font:10px ui-monospace,monospace}
+.thumb img{width:100%;height:100%;object-fit:contain}
+.asset h3{font-size:12px;margin:0 0 3px;overflow-wrap:anywhere}.asset-meta{font-size:10px;color:var(--muted);margin-bottom:8px}
+.asset-controls{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.asset-controls label{font-size:10px;color:var(--muted)}.asset-controls select{padding:7px;font-size:11px}
+.checks{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}.checks label{font-size:11px;color:var(--muted);display:flex;gap:5px;align-items:center}
+.preview-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.preview-head h2{margin:0}.preview-wrap{background:#e9e4db;border-radius:13px;padding:18px;display:flex;justify-content:center;min-height:480px}
+.artboard{width:min(100%,380px);aspect-ratio:4/5;background:#f4efe4;color:#21201c;position:relative;overflow:hidden;box-shadow:0 12px 30px rgba(23,20,15,.18);padding:7%;display:flex;flex-direction:column;gap:10px;transition:background .2s,color .2s}
+.artboard.card{aspect-ratio:90/55}.artboard.landscape{aspect-ratio:16/9}.artboard.square{aspect-ratio:1/1}.artboard.poster{aspect-ratio:297/420}.artboard.flyer{aspect-ratio:148/210}
+.artboard.editorial{background:#f5f3ed}.artboard.tactile{background:#f1e6d3;background-image:radial-gradient(rgba(79,59,34,.14) .6px,transparent .8px);background-size:5px 5px}.artboard.bold{background:#f04f32;color:#171512}
+.wf-top,.wf-details,.wf-action,.wf-foot{border:1px dashed rgba(38,34,28,.35);padding:8px;position:relative;min-height:38px}
+.wf-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.wf-title{font:700 clamp(21px,5vw,34px)/.95 Georgia,serif;letter-spacing:-.04em;max-width:92%;margin:8px 0}
+.wf-hero{border:1px dashed rgba(38,34,28,.4);min-height:130px;flex:1;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:rgba(255,255,255,.24)}
+.wf-hero img{max-width:100%;max-height:100%;object-fit:contain}
+.wf-details{font-size:10px;white-space:pre-line}.wf-action{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:10px}.wf-foot{display:flex;justify-content:space-between;align-items:center;font-size:9px}
+.zone-label{position:absolute;top:3px;right:5px;text-transform:uppercase;letter-spacing:.06em;font:8px ui-monospace,monospace;opacity:.55}
+.asset-chip{display:inline-flex;gap:4px;align-items:center;font:9px ui-monospace,monospace;background:rgba(255,255,255,.65);border:1px solid rgba(20,20,20,.2);border-radius:5px;padding:3px 5px;margin:2px}
+.asset-chip img{width:24px;height:18px;object-fit:contain}
+.preview-notes{display:grid;gap:7px;margin-top:13px}.note{display:flex;gap:8px;font-size:11px;color:var(--muted)}.note b{color:var(--green)}
+.routes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.route{border:1px solid var(--line);border-radius:10px;padding:10px;background:#fffefa;text-align:left}.route.active{border-color:var(--accent);background:var(--accent-soft)}
+.route strong{display:block;font-size:11px}.route small{display:block;font-size:10px;color:var(--muted);margin-top:4px}
+.status{font-size:11px;color:var(--green);min-height:16px}.muted{color:var(--muted)}
+.hidden{display:none!important}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.preview-wrap{min-height:360px}.artboard{width:min(100%,330px)}}
+@media(max-width:600px){.top,.shell{padding-left:14px;padding-right:14px}.panel{padding:16px}.two,.choice-grid,.routes{grid-template-columns:1fr}.steps{gap:5px}.step{padding:9px 7px;font-size:10px}.step b{width:21px;height:21px}.preview-wrap{padding:10px;min-height:300px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div><div class="brand">Visual Design Studio / Prototype</div><h1>Start with the purpose.<br>We’ll handle the design logic.</h1><p class="intro">A guided brief and placement workbench. Choose what you’re making, add the assets that matter, and review a proposed layout before the artwork is built.</p></div>
+  <span class="pill">LOCAL DEMO · NO UPLOAD</span>
+</header>
+<main class="shell">
+  <nav class="steps" aria-label="Progress">
+    <div class="step active" data-step="1"><b>01</b><span>Brief</span></div>
+    <div class="step" data-step="2"><b>02</b><span>Assets</span></div>
+    <div class="step" data-step="3"><b>03</b><span>Placement</span></div>
+  </nav>
+  <div class="layout">
+    <section class="panel">
+      <div id="stage1">
+        <h2>What are we making?</h2><p class="sub">Tell us the job. You do not need to choose fonts, grids or textures yet.</p>
+        <div class="group"><label for="artifact">Design type</label><select id="artifact">
+          <option value="poster">Poster / event poster</option><option value="club-poster">Student club / campus creative</option><option value="flyer">Flyer</option><option value="business-card">Business card</option><option value="invitation">Invitation</option><option value="social">Social media post</option><option value="carousel">Carousel</option><option value="presentation">Presentation</option><option value="menu">Menu / price list</option><option value="brochure">Brochure / editorial</option><option value="packaging">Label / packaging</option><option value="certificate">Certificate</option><option value="signage">Signage / wayfinding</option><option value="custom">Something else</option>
+        </select></div>
+        <div class="two">
+          <div class="group"><label for="purpose">What should it achieve?</label><select id="purpose"><option>Attract attention</option><option>Promote an event</option><option>Get registrations</option><option>Sell a product or service</option><option>Share information</option><option>Build trust / identity</option><option>Celebrate / invite</option><option>Educate</option><option>Other</option></select></div>
+          <div class="group"><label for="medium">Where will it be used?</label><select id="medium"><option value="digital">Digital</option><option value="print">Print</option><option value="both">Print + digital</option><option value="presentation">Screen / projection</option><option value="motion">Motion / video</option></select></div>
+        </div>
+        <div class="group"><label for="audience">Who should connect with it?</label><input id="audience" type="text" placeholder="e.g. college students, local customers, founders"></div>
+        <div class="group"><label for="message">What is the one main message?</label><textarea id="message" placeholder="Write it casually. We will help organize and prioritize the content."></textarea><div class="hint">The message drives hierarchy. Do not worry about polished wording yet.</div></div>
+        <div class="two">
+          <div class="group"><label for="details">Important details</label><textarea id="details" placeholder="Date, time, venue, contact, price, CTA…"></textarea></div>
+          <div class="group"><label for="language">Language / region</label><input id="language" type="text" placeholder="e.g. English / India"></div>
+        </div>
+        <div class="group"><label>What should it feel like? (optional)</label><div class="choice-grid" id="toneChoices">
+          <button class="choice selected" data-tone="Expert decides"><strong>You decide</strong><small>Art direction chooses</small></button>
+          <button class="choice" data-tone="Bold / energetic"><strong>Bold</strong><small>High energy</small></button>
+          <button class="choice" data-tone="Clean / premium"><strong>Clean</strong><small>Calm and precise</small></button>
+          <button class="choice" data-tone="Human / handmade"><strong>Human</strong><small>Tactile and personal</small></button>
+          <button class="choice" data-tone="Playful / experimental"><strong>Playful</strong><small>Expressive</small></button>
+          <button class="choice" data-tone="Formal / academic"><strong>Formal</strong><small>Structured</small></button>
+        </div></div>
+        <div class="group"><label for="dimension">Canvas suggestion</label><select id="dimension"><option value="auto">Suggest the best format for this design</option><option value="A3 portrait">A3 portrait print</option><option value="A4 portrait">A4 portrait print</option><option value="A5 portrait">A5 flyer</option><option value="90 × 55 mm">Business card 90 × 55 mm (confirm printer)</option><option value="1080 × 1350 px">Social portrait 4:5</option><option value="1080 × 1080 px">Square 1:1</option><option value="1920 × 1080 px">Presentation 16:9</option><option value="custom">Custom / not sure</option></select><div class="hint">For print, your printer’s trim, bleed and colour-profile requirements override these suggestions.</div></div>
+        <div class="actions"><span class="hint">You can leave non-essential choices to the art director.</span><button class="btn primary" id="toAssets">Continue to assets →</button></div>
+      </div>
+      <div id="stage2" class="hidden">
+        <h2>Do you have assets to include?</h2><p class="sub">Upload a logo, photo, product image, sponsor mark, QR code, reference or brand guide. Files stay in this browser prototype and are not sent anywhere.</p>
+        <div class="upload"><strong>Drop files here or choose from your device</strong><div class="hint">Images preview here. Other file types are listed as attachments.</div><input id="fileInput" type="file" accept="image/*,.pdf,.svg,.otf,.ttf,.woff,.woff2" multiple></div>
+        <div id="assetList" class="asset-list"></div>
+        <div class="group"><label for="reference">Reference link (optional)</label><input id="reference" type="text" placeholder="Paste a website or design reference URL"></div>
+        <div class="group"><label for="brandRules">Brand rules / must-keep instructions</label><textarea id="brandRules" placeholder="e.g. keep logo unchanged; use these colours; do not crop this photo; sponsor strip must stay at bottom"></textarea></div>
+        <div class="actions"><button class="btn" id="backBrief">← Back</button><button class="btn primary" id="toPlacement">Review placement →</button></div>
+      </div>
+      <div id="stage3" class="hidden">
+        <h2>Review the design direction</h2><p class="sub">The agent should propose a visual system based on the task—not ask you to pick every detail.</p>
+        <div class="group"><label>Choose a route or let the art director decide</label><div id="routes" class="routes">
+          <button class="route active" data-route="editorial"><strong>01 · Editorial</strong><small>Confident hierarchy, clean typography, controlled detail.</small></button>
+          <button class="route" data-route="tactile"><strong>02 · Tactile / print</strong><small>Material character only where the subject benefits.</small></button>
+          <button class="route" data-route="bold"><strong>03 · Bold / graphic</strong><small>Strong scale, punchy contrast, graphic shapes.</small></button>
+        </div><div id="routeReason" class="hint">Recommendation: use an editorial route as a safe, legible starting point.</div></div>
+        <div class="group"><label for="extra">Anything else the designer should know?</label><textarea id="extra" placeholder="Optional. Add a preference, restriction or idea."></textarea></div>
+        <div class="group"><label class="checks"><input type="checkbox" id="wireApproved"> I approve this proposed placement as a starting point</label><div class="hint">Approval here means the brief/wireframe direction is acceptable. It is not approval of a finished design.</div></div>
+        <div class="actions"><button class="btn" id="backAssets">← Back to assets</button><button class="btn accent" id="downloadBrief">Download design brief JSON</button></div>
+        <p id="downloadStatus" class="status" aria-live="polite"></p>
+      </div>
+    </section>
+    <aside class="panel">
+      <div class="preview-head"><div><h2>Placement preview</h2><p class="sub" style="margin:3px 0 0">A low-fidelity structure, not the final artwork.</p></div><span class="pill" id="previewType">POSTER</span></div>
+      <div class="preview-wrap">
+        <div class="artboard poster editorial" id="artboard">
+          <div class="wf-top" id="zoneHeader"><span class="zone-label">Identity / top zone</span><strong id="wireBrand">YOUR BRAND</strong><span>01 / DESIGN</span></div>
+          <div id="wireTitle" class="wf-title">Your main message goes here</div>
+          <div class="wf-hero" id="zoneHero"><span class="zone-label">Primary visual</span><span class="muted">IMAGE / ILLUSTRATION</span></div>
+          <div class="wf-details" id="zoneDetails"><span class="zone-label">Details</span><span id="detailsCopy">DATE · TIME · VENUE&#10;Supporting information</span></div>
+          <div class="wf-action" id="zoneAction"><span class="zone-label">Action</span><strong>REGISTER / GET IN TOUCH</strong><span>QR PLACEHOLDER</span></div>
+          <div class="wf-foot" id="zoneFooter"><span class="zone-label">Footer / sponsors</span><span>ORGANIZER / CONTACT</span><span>PARTNERS</span></div>
+        </div>
+      </div>
+      <div class="preview-notes">
+        <div class="note"><b>01</b><span>Primary message leads. The viewer should understand the purpose before reading the details.</span></div>
+        <div class="note"><b>02</b><span>Supporting assets are grouped by role. They should not compete with the main message.</span></div>
+        <div class="note"><b>03</b><span>QR, logo and critical text need protected, clean zones.</span></div>
+      </div>
+      <div class="hint" style="margin-top:14px">This prototype demonstrates the intake and placement hand-off. It does not generate, upload, crop or export a finished design.</div>
+    </aside>
+  </div>
+</main>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const state = {step:1,tone:"Expert decides",route:"editorial",assets:[]};
+  const setStep = (n) => {
+    state.step=n;
+    ["stage1","stage2","stage3"].forEach((id,i)=>$(id).classList.toggle("hidden",i!==n-1));
+    document.querySelectorAll(".step").forEach((el,i)=>el.classList.toggle("active",i===n-1));
+    updatePreview();
+  };
+  const artifactLabels = {
+    poster:"POSTER", "club-poster":"STUDENT / CLUB", flyer:"FLYER", "business-card":"BUSINESS CARD",
+    invitation:"INVITATION", social:"SOCIAL POST", carousel:"CAROUSEL", presentation:"PRESENTATION",
+    menu:"MENU", brochure:"BROCHURE", packaging:"PACKAGING", certificate:"CERTIFICATE", signage:"SIGNAGE", custom:"CUSTOM"
+  };
+  const placements = ["header","hero","details","action","footer","background","sponsor"];
+  const placementLabels = {header:"Header / identity",hero:"Hero / main visual",details:"Information block",action:"CTA / QR area",footer:"Footer",background:"Background layer",sponsor:"Sponsor strip"};
+  const roleOptions = ["Must-use","Primary","Supporting","Decorative","Reference only"];
+  function defaultPlacement(assetType){
+    if (/logo|brand/i.test(assetType)) return "header";
+    if (/qr/i.test(assetType)) return "action";
+    if (/sponsor/i.test(assetType)) return "sponsor";
+    if (/texture|background/i.test(assetType)) return "background";
+    return "hero";
+  }
+  function classify(file){
+    const name=file.name.toLowerCase();
+    if (name.includes("logo") || name.includes("brand")) return "Logo / brand mark";
+    if (name.includes("qr")) return "QR code";
+    if (name.includes("sponsor") || name.includes("partner")) return "Sponsor mark";
+    if (name.includes("texture") || name.includes("paper") || name.includes("grain")) return "Texture / background";
+    if (file.type.startsWith("image/")) return "Photo / image";
+    if (/\.pdf$/i.test(name)) return "Document / brand guide";
+    if (/\.(otf|ttf|woff2?)$/i.test(name)) return "Font file";
+    return "Other attachment";
+  }
+  function addAsset(file){
+    const id="asset-"+Math.random().toString(36).slice(2,10);
+    const type=classify(file);
+    const url=file.type.startsWith("image/")?URL.createObjectURL(file):null;
+    state.assets.push({id,file,name:file.name,size:file.size,mime:file.type,type,url,role: /logo|qr|sponsor/i.test(type)?"Must-use":"Supporting",placement:defaultPlacement(type),preserve:/logo|qr|sponsor/i.test(type),locked:false});
+    renderAssets();updatePreview();
+  }
+  function renderAssets(){
+    const list=$("assetList");list.innerHTML="";
+    if(!state.assets.length){list.innerHTML='<p class="hint">No files added. That is completely fine—design can proceed without uploads.</p>';return;}
+    state.assets.forEach(asset=>{
+      const card=document.createElement("article");card.className="asset";
+      const thumb=document.createElement("div");thumb.className="thumb";
+      if(asset.url){const img=document.createElement("img");img.src=asset.url;img.alt="Local preview of "+asset.name;thumb.appendChild(img);}
+      else thumb.textContent=asset.mime||"FILE";
+      const body=document.createElement("div");
+      const title=document.createElement("h3");title.textContent=asset.name;
+      const meta=document.createElement("div");meta.className="asset-meta";meta.textContent=asset.type+" · "+Math.max(1,Math.round(asset.size/1024))+" KB";
+      const controls=document.createElement("div");controls.className="asset-controls";
+      const roleWrap=document.createElement("label");roleWrap.textContent="Asset role";
+      const role=document.createElement("select");
+      roleOptions.forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;role.appendChild(o);});
+      role.value=asset.role;role.addEventListener("change",()=>{asset.role=role.value;updatePreview();});
+      roleWrap.appendChild(role);
+      const posWrap=document.createElement("label");posWrap.textContent="Suggested placement";
+      const pos=document.createElement("select");
+      placements.forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=placementLabels[v];pos.appendChild(o);});
+      pos.value=asset.placement;pos.addEventListener("change",()=>{asset.placement=pos.value;updatePreview();});
+      posWrap.appendChild(pos);
+      controls.append(roleWrap,posWrap);
+      const checks=document.createElement("div");checks.className="checks";
+      const preserve=document.createElement("label");const p=document.createElement("input");p.type="checkbox";p.checked=asset.preserve;p.addEventListener("change",()=>asset.preserve=p.checked);preserve.append(p,document.createTextNode(" Preserve original"));
+      const lock=document.createElement("label");const l=document.createElement("input");l.type="checkbox";l.checked=asset.locked;l.addEventListener("change",()=>asset.locked=l.checked);lock.append(l,document.createTextNode(" Lock placement"));
+      checks.append(preserve,lock);
+      const remove=document.createElement("button");remove.className="btn";remove.textContent="Remove";remove.style.marginTop="7px";remove.addEventListener("click",()=>{if(asset.url)URL.revokeObjectURL(asset.url);state.assets=state.assets.filter(a=>a.id!==asset.id);renderAssets();updatePreview();});
+      body.append(title,meta,controls,checks,remove);card.append(thumb,body);list.appendChild(card);
+    });
+  }
+  function addChips(zone,where){
+    zone.querySelectorAll(".asset-chip").forEach(x=>x.remove());
+    state.assets.filter(a=>a.placement===where && a.role!=="Reference only").forEach(asset=>{
+      const chip=document.createElement("span");chip.className="asset-chip";
+      if(asset.url){const img=document.createElement("img");img.src=asset.url;img.alt="";chip.appendChild(img);}
+      const txt=document.createElement("span");txt.textContent=asset.role+": "+asset.name;chip.appendChild(txt);zone.appendChild(chip);
+    });
+  }
+  function updatePreview(){
+    const artifact=$("artifact").value;const medium=$("medium").value;
+    $("previewType").textContent=artifactLabels[artifact]||"DESIGN";
+    const board=$("artboard");
+    board.className="artboard";
+    if(artifact==="business-card")board.classList.add("card");
+    else if(artifact==="presentation")board.classList.add("landscape");
+    else if(artifact==="social"||artifact==="carousel"||artifact==="club-poster")board.classList.add("poster");
+    else if(artifact==="flyer")board.classList.add("flyer");
+    else if(artifact==="custom")board.classList.add("poster");
+    else board.classList.add("poster");
+    board.classList.add(state.route);
+    $("wireTitle").textContent=$("message").value.trim()||"Your main message goes here";
+    $("wireBrand").textContent=artifact==="business-card"?"YOUR NAME / BRAND":"YOUR BRAND / ORGANIZER";
+    $("detailsCopy").textContent=$("details").value.trim()||"DATE · TIME · VENUE\nSupporting information";
+    addChips($("zoneHeader"),"header");addChips($("zoneHero"),"hero");addChips($("zoneDetails"),"details");addChips($("zoneAction"),"action");addChips($("zoneFooter"),"footer");addChips($("zoneFooter"),"sponsor");
+    $("zoneHero").querySelectorAll("img.preview-hero").forEach(x=>x.remove());
+    const hero=state.assets.find(a=>a.placement==="hero"&&a.url);
+    if(hero){const img=document.createElement("img");img.className="preview-hero";img.src=hero.url;img.alt="";img.style.position="absolute";img.style.inset="12%";img.style.width="76%";img.style.height="76%";img.style.objectFit="contain";img.style.opacity=".8";$("zoneHero").appendChild(img);}
+    const routeReasons={
+      editorial:"Recommendation: clear type hierarchy and disciplined spacing. Strong default for business cards, formal invitations and information-heavy work.",
+      tactile:"Recommendation: use a real material/process cue only if the audience and context benefit. Best for zines, campus events, cultural posters and handmade identities. Texture remains optional.",
+      bold:"Recommendation: use scale, contrast and a strong graphic anchor. Useful for event posters, recruitment and high-energy campaigns; keep practical details readable."
+    };
+    $("routeReason").textContent=routeReasons[state.route];
+    if(artifact==="business-card" && state.route==="tactile") $("routeReason").textContent+=" For a card, keep the name and contact details sharp; tactile finish belongs in the stock/finish specification or mockup.";
+  }
+  function brief(){
+    return {
+      schemaVersion:"1.0",
+      project:{name:$("audience").value.trim()+" "+artifactLabels[$("artifact").value],createdAt:new Date().toISOString()},
+      artifactType:$("artifact").value,
+      purpose:$("purpose").value,
+      audience:$("audience").value.trim(),
+      mainMessage:$("message").value.trim(),
+      supportingDetails:$("details").value.trim(),
+      medium:$("medium").value,
+      dimensionRequest:$("dimension").value,
+      languageAndRegion:$("language").value.trim(),
+      tone:state.tone,
+      selectedArtDirection:state.route,
+      references:$("reference").value.trim()?[$("reference").value.trim()]:[],
+      brandAndMustKeepRules:$("brandRules").value.trim(),
+      additionalInstructions:$("extra").value.trim(),
+      assets:state.assets.map(a=>({assetId:a.id,fileName:a.name,mimeType:a.mime,sizeBytes:a.size,detectedType:a.type,role:a.role,placement:a.placement,preserveOriginal:a.preserve,locked:a.locked,localPreviewOnly:true})),
+      wireframeApproved:$("wireApproved").checked,
+      assumptions:["Canvas selection may be provisional; print supplier specifications override suggested dimensions.","Uploaded files are referenced only in this local prototype and are not included in the exported JSON.","No final artwork, print profile conversion or QR validation is performed by this prototype."],
+      approvalState:$("wireApproved").checked?"wireframe-start-approved":"brief-draft"
+    };
+  }
+  function recommendRoute(){
+    const artifact=$("artifact").value;const tone=state.tone.toLowerCase();
+    if(tone.includes("handmade")||artifact==="club-poster"||artifact==="flyer") state.route="tactile";
+    else if(tone.includes("bold")||artifact==="poster"||artifact==="social") state.route="bold";
+    else state.route="editorial";
+    document.querySelectorAll(".route").forEach(b=>b.classList.toggle("active",b.dataset.route===state.route));
+  }
+  $("fileInput").addEventListener("change",e=>{[...e.target.files].forEach(addAsset);e.target.value="";});
+  $("toAssets").addEventListener("click",()=>setStep(2));
+  $("backBrief").addEventListener("click",()=>setStep(1));
+  $("toPlacement").addEventListener("click",()=>{recommendRoute();setStep(3);});
+  $("backAssets").addEventListener("click",()=>setStep(2));
+  document.querySelectorAll("[data-tone]").forEach(b=>b.addEventListener("click",()=>{state.tone=b.dataset.tone;document.querySelectorAll("[data-tone]").forEach(x=>x.classList.toggle("selected",x===b));}));
+  document.querySelectorAll(".route").forEach(b=>b.addEventListener("click",()=>{state.route=b.dataset.route;document.querySelectorAll(".route").forEach(x=>x.classList.toggle("active",x===b));updatePreview();}));
+  ["artifact","purpose","medium","audience","message","details","language","dimension","brandRules","reference","extra"].forEach(id=>$(id).addEventListener("input",updatePreview));
+  $("downloadBrief").addEventListener("click",()=>{
+    const payload=JSON.stringify(brief(),null,2);
+    const blob=new Blob([payload],{type:"application/json"});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement("a");a.href=url;a.download="visual-design-brief.json";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+    $("downloadStatus").textContent="Brief JSON downloaded. Local file previews are not embedded; attach the original files separately when connecting a real app.";
+  });
+  updatePreview();renderAssets();
+})();
+</script>
+</body>
+</html>
